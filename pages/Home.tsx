@@ -12,11 +12,7 @@ const Home: React.FC = () => {
 
   const filteredProjects = useMemo(() => {
     const list = selectedCategory === 'all' ? [...PROJECTS] : PROJECTS.filter((p) => p.category === selectedCategory);
-    return list.sort((a, b) => {
-      // Shopify cases lead the default view — this portfolio is used to win storefront work.
-      const priority = (p: typeof a) => (p.category === ProjectCategory.SHOPIFY ? 0 : 1);
-      return priority(a) - priority(b) || b.date.localeCompare(a.date);
-    });
+    return list.sort((a, b) => b.date.localeCompare(a.date));
   }, [selectedCategory]);
 
   return (

@@ -241,33 +241,6 @@ Outcome: turns scattered image-generation steps into a connected, visual workflo
     ],
   },
 
-  'superbox-mcp': {
-    title: 'SuperBox MCP — 8 AI Tools for Business Data',
-    description: `An MCP server that exposes SuperBox business capabilities to AI assistants. Instead of copying data into a chat window, users can ask a question in Claude, ChatGPT or WorkBuddy and let the assistant call standardized tools.
-
-What it does:
-• Wraps order, store and reporting APIs as 8 standardized MCP tools
-• Handles authentication, parameter validation and error responses
-• Returns structured data that assistants can summarize, chart or explain
-• Works with any MCP-compatible client through a single configuration
-
-Example: "Check last month's orders for the Guangming store and analyze the trend" returns order counts, status breakdowns and a month-over-month chart directly in the assistant.
-
-Outcome: turns internal business data into a conversational interface without building a custom chatbot.`,
-    tags: ['MCP', 'AI tools', 'Node.js', 'API integration', 'Data analysis'],
-    summary: {
-      problem: 'Business data was locked inside dashboards and manual exports',
-      responsibility: 'MCP server design and 8 tool integrations',
-      techStack: ['MCP', 'Node.js', 'REST API'],
-      result: 'AI assistants can query and analyze business data directly',
-    },
-    implementation: [
-      'Designed the MCP tool schema and wrapped order, store and reporting APIs as 8 standardized tools.',
-      'Added authentication, parameter validation and structured error handling.',
-      'Verified the connector in MCP-compatible clients, including natural-language order analysis with charts.',
-    ],
-  },
-
   'erp-system': {
     title: 'ERP Enterprise Management System',
     description: `🏢 An enterprise ERP platform covering day-to-day business processes.

@@ -72,10 +72,6 @@ import armor3 from './assets/shopify/armorLite/3.webp';
 import armor4 from './assets/shopify/armorLite/4.webp';
 import armor5 from './assets/shopify/armorLite/5.webp';
 
-// MCP 工具集成图片
-import superboxMcp1 from './assets/mcp/superbox/1.png';
-import superboxMcp2 from './assets/mcp/superbox/2.png';
-
 // UI 设计图片导入
 import xypt1 from './assets/ui/xypt/A3-客户端.webp';
 import xypt2 from './assets/ui/xypt/2.png';
@@ -92,8 +88,6 @@ import xmglxt3 from './assets/web/xmglxt/3.png';
 import xmglxt4 from './assets/web/xmglxt/4.png';
 import zxjkxt1 from './assets/web/zxjkxt/1.webp';
 import hfcjcxt1 from './assets/web/hfcjcxt/1.webp';
-
-// MCP 工具集成项目图片
 
 // H5 图片导入
 import ffl1 from './assets/h5/hdyx/ffl1.webp';
@@ -202,16 +196,6 @@ const PROJECT_DATA: Omit<Project, 'summary' | 'implementation'>[] = [
     link: 'https://tgtai.com/',
     tags: ['AI 图片生成', '可视化工作流', '建筑设计', '多人协同', '独立开发'],
     date: '2026-10-10'
-  },
-  {
-    id: 'superbox-mcp',
-    title: 'SuperBox MCP · 业务数据 AI 工具连接器',
-    description: '把 SuperBox 的业务能力封装成 MCP 工具，让 AI 助手可以直接查询和分析业务数据，而不是把数据复制到聊天窗口里。\n\n核心工作：\n• 将订单、门店与报表接口封装为 8 个标准化 MCP 工具\n• 处理鉴权、参数校验与错误返回\n• 输出结构化数据，方便助手总结、绘图与解释\n• 通过一份配置接入任意兼容 MCP 的客户端\n\n使用示例：\n在助手内输入「查一下光明店上个月的订单并分析趋势」，即可返回订单量、状态分布和环比图表。\n\n项目价值：不额外开发聊天机器人，也能把内部业务数据变成对话式入口。',
-    category: ProjectCategory.AI,
-    images: [superboxMcp1, superboxMcp2],
-    link: '#',
-    tags: ['MCP', 'AI 工具', 'Node.js', '接口集成', '数据分析'],
-    date: '2026-11-24'
   },
   {
     id: 'erp-system',
