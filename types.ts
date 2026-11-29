@@ -5,8 +5,7 @@ export enum ProjectCategory {
   WEB = 'Web',
   H5 = 'H5',
   SHOPIFY = 'Shopify',
-  UI_DESIGN = 'UI设计',
-  AI = 'AI'
+  UI_DESIGN = 'UI设计'
 }
 
 export interface Project {

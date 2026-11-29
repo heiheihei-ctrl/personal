@@ -23,7 +23,6 @@ const zh = {
     H5: 'H5',
     Shopify: 'Shopify',
     'UI设计': 'UI 设计',
-    AI: 'AI',
   } as Record<string, string>,
   home: {
     greeting: '👋 你好，我是 YY（钱盈熠）',
@@ -180,7 +179,6 @@ const en: typeof zh = {
     H5: 'H5',
     Shopify: 'Shopify',
     'UI设计': 'UI Design',
-    AI: 'AI',
   },
   home: {
     greeting: '👋 Hi, I’m YY (Yingyi Qian)',
