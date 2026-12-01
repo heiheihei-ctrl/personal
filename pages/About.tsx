@@ -172,7 +172,10 @@ const About: React.FC = () => {
               {about.education.map((item) => (
                 <div key={item.school} className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
                   <span className="font-bold text-slate-800 text-base">{item.school}</span>
-                  <span className="text-slate-500 text-sm">{item.major}</span>
+                  <div className="text-slate-500 text-sm sm:text-right">
+                    <div>{item.major}</div>
+                    <div>{item.period}</div>
+                  </div>
                 </div>
               ))}
             </div>

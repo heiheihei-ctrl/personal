@@ -143,8 +143,8 @@ const zh = {
     ],
     educationTitle: '教育经历',
     education: [
-      { school: '🎓 国家开放大学', major: '计算机网络技术' },
-      { school: '🎓 郴州技师学院 (预备技师班)', major: '计算机网络技术' },
+      { school: '🎓 国家开放大学', major: '计算机网络技术', period: '2021–2023' },
+      { school: '🎓 郴州技师学院 (预备技师班)', major: '计算机网络技术', period: '2018–2023' },
     ],
   },
   footer: {
@@ -299,8 +299,16 @@ const en: typeof zh = {
     ],
     educationTitle: 'Education',
     education: [
-      { school: '🎓 Open University of China', major: 'Computer Network Technology' },
-      { school: '🎓 Chenzhou Technician College (Preparatory Technician)', major: 'Computer Network Technology' },
+      {
+        school: '🎓 Open University of China',
+        major: 'Computer Network Technology',
+        period: '2021–2023',
+      },
+      {
+        school: '🎓 Chenzhou Technician College (Preparatory Technician)',
+        major: 'Computer Network Technology',
+        period: '2018–2023',
+      },
     ],
   },
   footer: {
