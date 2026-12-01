@@ -78,7 +78,7 @@ const Carousel: React.FC<CarouselProps> = ({ images, isMobile = false, onImageCl
           const isVideo = isVideoFile(img);
           const isActive = idx === activeIndex;
           return (
-            <div key={idx} className="min-w-full h-full flex items-center justify-center bg-slate-100 relative">
+            <div key={idx} className="min-w-full h-full flex items-center justify-center studio-tint relative">
               {!isActive ? null : isVideo ? (
                 <video 
                   ref={(el) => {
@@ -147,7 +147,7 @@ const Carousel: React.FC<CarouselProps> = ({ images, isMobile = false, onImageCl
             {images.map((_, idx) => (
               <div 
                 key={idx} 
-                className={`w-1.5 h-1.5 rounded-full transition-colors ${activeIndex === idx ? 'bg-white' : 'bg-white/40'}`}
+                className={`w-1.5 h-1.5 rounded-full transition-colors ${activeIndex === idx ? 'studio-panel' : 'bg-white/40'}`}
               />
             ))}
           </div>

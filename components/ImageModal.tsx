@@ -328,7 +328,7 @@ const ImageModal: React.FC<ImageModalProps> = ({
               }}
               className={`flex-shrink-0 w-16 h-16 rounded overflow-hidden border-2 transition-all ${
                 currentIndex === idx
-                  ? 'border-white ring-2 ring-blue-500'
+                  ? 'border-[#c5fa68] ring-2 ring-[#c5fa68]/60'
                   : 'border-transparent opacity-60 hover:opacity-100'
               }`}
             >

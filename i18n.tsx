@@ -24,23 +24,10 @@ const zh = {
     Shopify: 'Shopify',
     'UI设计': 'UI 设计',
   } as Record<string, string>,
-  home: {
-    greeting: '👋 你好，我是 YY（钱盈熠）',
-    h1a: '连接代码与设计，',
-    h1b: '打造数字化极致体验',
-    heroLines: [
-      '💻 专注 Shopify / WordPress 电商建站与全栈开发，从主题定制到接口集成',
-      '🚀 三年开发实战，独立交付 20+ 线上项目',
-      '✨ 用技术驱动业务增长，让你的店铺更快、更好用、更好卖',
-    ],
-    empty: '😊 该分类下暂无作品，更多项目正在整理。',
-  },
   card: {
     problem: '问题',
-    responsibility: '职责',
-    tech: '技术',
-    result: '结果',
     view: '查看详情',
+    projectLink: '项目链接',
   },
   detail: {
     back: '返回列表',
@@ -180,23 +167,10 @@ const en: typeof zh = {
     Shopify: 'Shopify',
     'UI设计': 'UI Design',
   },
-  home: {
-    greeting: '👋 Hi, I’m YY (Yingyi Qian)',
-    h1a: 'Where code meets design',
-    h1b: 'digital experiences that convert',
-    heroLines: [
-      '💻 Shopify & WordPress e-commerce specialist — storefronts, custom themes and API integrations',
-      '🚀 3 years of hands-on delivery across 20+ live projects',
-      '✨ Faster stores, cleaner UX and measurable conversion gains',
-    ],
-    empty: '😊 No projects in this category yet — more are on the way.',
-  },
   card: {
     problem: 'Problem',
-    responsibility: 'Role',
-    tech: 'Stack',
-    result: 'Result',
     view: 'View case',
+    projectLink: 'Project link',
   },
   detail: {
     back: 'Back to work',

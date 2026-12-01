@@ -21,7 +21,7 @@ const App: React.FC = () => {
     <LanguageProvider>
       <Router>
         <ScrollToTop />
-        <div className="min-h-screen flex flex-col overflow-x-hidden selection:bg-blue-100 selection:text-blue-900">
+        <div className="min-h-screen flex flex-col overflow-x-clip">
           <Navbar />
           <div className="flex-grow">
             <Routes>
