@@ -137,8 +137,7 @@ const PROJECT_DATA: Omit<Project, 'summary' | 'implementation'>[] = [
       '🎯 项目价值：\n将品牌运动形象与电商选购路径结合，让用户从运动场景进入具体品类，再通过商品细节、规格与推荐内容完成选购决策。'
     ].join('\n\n'),
     category: ProjectCategory.SHOPIFY,
-    coverImage: formadeSportsCardCover,
-    images: [formadeCover, formadeProduct, formadeCollection, formadeHome],
+    images: [formadeSportsCardCover, formadeCover, formadeProduct, formadeCollection, formadeHome],
     link: 'https://formadesports.com/',
     tags: ['Shopify', '运动装备', '品牌视觉', '分类选购', '商品详情'],
     date: '2026-11-19'
@@ -158,8 +157,7 @@ const PROJECT_DATA: Omit<Project, 'summary' | 'implementation'>[] = [
     title: '"Carve" 跨境电商独立站',
     description: '🛍️ 基于 Shopify 深度定制的电商独立站，为跨境品牌提供专业级解决方案。\n\n✨ 技术亮点：\n• 使用 React 构建高性能前端界面，确保流畅的用户体验\n• Node.js 后端完美集成 Shopify API & GraphQL\n• 实现产品拉取、库存查询、订单创建等全流程自动化\n• 完美适配移动端，响应式设计保证各设备体验一致\n\n🎯 业务价值：为品牌商家提供从展示到交易的完整闭环，提升转化率与用户满意度。',
     category: ProjectCategory.SHOPIFY,
-    coverImage: carveSiteCardCover,
-    images: [carve1, carve2, carve3],
+    images: [carveSiteCardCover, carve1, carve2, carve3],
     link: 'http://47.254.67.102:9090/',
     tags: ['React', 'Node.js', 'Shopify API', 'GraphQL', 'TailwindCSS'],
     date: '2025-09-20'
@@ -169,8 +167,7 @@ const PROJECT_DATA: Omit<Project, 'summary' | 'implementation'>[] = [
     title: '"POSE footwear" 运动舒缓鞋履品牌官网',
     description: '👟 云端漫步科技旗下 POSE 运动舒缓拖凉鞋品牌的官方电商网站，面向全球消费者展示品牌理念与产品矩阵。\n\n🏢 品牌背景：\n• 云端漫步科技总部位于杭州，专注鞋履行业科技创新\n• POSE 品牌通过自研 Anti-stress 技术，结合人体工学设计与创新材料，为运动后恢复、长时间站立或行走人群提供卓越足部舒缓体验\n• 旗下另有 FIZO 个性化定制运动鞋品牌，以 3D 打印与环保材料实现可持续定制\n\n✨ 技术亮点：\n• 基于 Shopify CLI 进行主题本地开发与调试，高效迭代上线\n• 使用 TailwindCSS 构建响应式布局，完美适配 PC 端与移动端\n• 深度定制 Shopify 主题，实现新品展示、场景分类、活动专区等电商功能\n• 优化产品浏览与购物流程，提升品牌转化与用户购物体验\n\n🎯 业务价值：为 POSE 品牌打造专业的全球化电商门户，传递「用科技关爱人类的每一步，解锁自由之姿」的品牌理念，助力云端漫步科技引领鞋履行业变革。',
     category: ProjectCategory.SHOPIFY,
-    coverImage: posefootwearSiteCardCover,
-    images: [posefootwear1, posefootwear2, posefootwear3],
+    images: [posefootwearSiteCardCover, posefootwear1, posefootwear2, posefootwear3],
     link: 'https://posefootwear.com/',
     tags: ['Shopify CLI', 'TailwindCSS', '响应式设计', 'Liquid', '电商'],
     date: '2026-04-10'
@@ -180,8 +177,7 @@ const PROJECT_DATA: Omit<Project, 'summary' | 'implementation'>[] = [
     title: '"蓝盒子 Bluebox" 日本独立站',
     description: '🛏️ 万物安睡科技旗下知名睡眠品牌「蓝盒子（BLUEBOX）」的日本市场 Shopify 独立站，助力品牌拓展海外电商渠道。\n\n🏢 品牌背景：\n• 蓝盒子成立于 2019 年，是万物安睡（上海）科技有限公司旗下的睡眠品牌，主营床垫及家居睡眠产品\n• 核心产品 Z1 记忆棉弹簧床垫采用三段式聚点支撑设计，提供 100 天试睡与 25 年弹簧质保，曾获红点设计至尊奖、亚洲睡眠科技金奖等国际荣誉\n• 品牌从线上渠道起步，2023 年全平台销售额突破 8 亿元，全国布局超过 120 家睡眠体验店，在天猫、小红书等自媒体平台拥有广泛影响力\n• 品牌主张「让好睡眠成为习惯」，以简约、真诚、分享为价值观，持续深耕睡眠品类\n\n✨ 技术亮点：\n• 基于 Shopify CLI 进行主题本地开发与调试，高效迭代上线\n• 使用 TailwindCSS 构建响应式布局，完美适配 PC 端与移动端\n• 深度定制 Shopify 主题，适配日本市场产品展示与购物流程\n• 优化品牌视觉呈现与页面交互，提升海外用户购物体验\n\n🎯 业务价值：为蓝盒子品牌搭建日本市场专属电商门户，传递品牌睡眠理念，助力中国睡眠品牌出海拓展国际市场。',
     category: ProjectCategory.SHOPIFY,
-    coverImage: blueboxJpSiteCardCover,
-    images: [bluebox1, bluebox2],
+    images: [blueboxJpSiteCardCover, bluebox1, bluebox2],
     link: 'https://bluebox-jp.myshopify.com/pages/%E3%83%96%E3%83%A9%E3%83%B3%E3%83%89%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC',
     tags: ['Shopify CLI', 'TailwindCSS', '响应式设计', 'Liquid', '电商'],
     date: '2026-05-23'
@@ -191,8 +187,7 @@ const PROJECT_DATA: Omit<Project, 'summary' | 'implementation'>[] = [
     title: '"酸醋发夹" Shopify 独立站',
     description: '🎀 醋酸发饰品牌「酸醋发夹」（ZiraSpark）的 Shopify 独立站，以 Quiet Luxury 美学打造高端发夹电商体验。\n\n🎨 品牌风格：\n• 整体视觉采用奶油色、米杏与深棕的暖色调，搭配衬线标题与大量留白，呈现精致而克制的精品电商气质\n• 产品摄影强调自然光感与材质细节，突出醋酸板材的色彩层次与光泽质感\n• 首页以「COLOR YOUR HAIR DAY」为主视觉，搭配分类入口、商品网格与品牌故事，形成完整的浏览闭环\n\n✨ 技术亮点：\n• 基于 Shopify CLI 进行主题本地开发、热更新与部署，高效还原 Figma 定制设计稿\n• 深度定制 Liquid 主题模板，覆盖首页、商品详情、FAQ、联系我们等核心页面\n• 实现色号/尺码变体选择、评价展示、FAQ 手风琴、关联推荐等交互模块\n• 响应式适配 PC 与移动端，保证各设备下的视觉一致性与购物流畅度\n\n🎯 业务价值：为醋酸发饰品牌搭建兼具设计感与转化力的独立站，传递「日常仪式感中的轻奢精选」品牌理念，助力新品系列推广与海外销售。',
     category: ProjectCategory.SHOPIFY,
-    coverImage: zirasparkCsfqCardCover,
-    images: [csfqFigma, csfq1, csfq2, csfq3, csfq4, csfq5],
+    images: [zirasparkCsfqCardCover, csfqFigma, csfq1, csfq2, csfq3, csfq4, csfq5],
     link: 'https://www.ziraspark.com/',
     tags: ['Shopify CLI', 'Liquid', 'Figma 还原', '响应式设计', '电商'],
     date: '2026-09-15'
@@ -202,8 +197,7 @@ const PROJECT_DATA: Omit<Project, 'summary' | 'implementation'>[] = [
     title: 'ArmorLite 防刺装备独立站',
     description: '🛡️ ArmorLite 防刺 / 防护装备品牌的英文 Shopify 独立站，把技术型产品讲清楚，同时保持战术风格并让下单路径足够简单。\n\n🎨 视觉方向：\n• 深海军蓝底色搭配电光蓝强调色，使用战术摄影与技术图解\n• 把产品教育放进页面：防护等级、纳米编织结构、FAQ\n• 每个商品都提供清晰的尺码、颜色与组合选择\n\n🛍️ 页面与功能：\n• 首页包含主视觉、防护等级说明、商品展示、技术区块与 FAQ\n• 分类页支持库存、价格与商品类型筛选\n• 商品卡展示颜色变体、价格、角标与加购入口\n• 礼品卡、运输保障与定制服务作为独立 SKU\n• 配置多币种与多语言店铺\n\n🎯 项目价值：让一个小众防护产品既能被看懂，也能被顺利买走。',
     category: ProjectCategory.SHOPIFY,
-    coverImage: armorLiteCardCover,
-    images: [armor1, armor2, armor3, armor4, armor5],
+    images: [armorLiteCardCover, armor1, armor2, armor3, armor4, armor5],
     link: 'https://armorlite.co/',
     tags: ['Shopify', 'Liquid', '产品教育', '分类筛选', '多币种'],
     date: '2026-07-08'
@@ -263,8 +257,7 @@ const PROJECT_DATA: Omit<Project, 'summary' | 'implementation'>[] = [
     title: '“超级盒” 物联网自助仓储小程序',
     description: '超级盒（Bo⁺X）是一款连接线上租赁服务与线下智能仓储设备的微信小程序，面向行李寄存、家具存储及货物周转等场景，让客户自主选仓、下单并解锁使用，形成从线上预约到线下存取的完整自助服务流程。项目持续开发迭代，至今仍在更新。\n\n物联网对接与自助开仓：\n• 对接线下仓门智能锁及相关物联网设备，将小程序中的租赁订单与实际仓位关联，连接线上业务与线下设备使用\n• 提供滑动式“一键开仓”交互，客户可在订单页面自助触发解锁，减少现场人工协助\n• 提供开仓密码展示，配合线下设备完成密码输入与开仓操作，满足实际存取场景\n• 围绕租赁订单组织仓位使用与开仓入口，让客户从自助下单到到店存取均可通过小程序完成\n\n核心业务功能：\n• 多门店选仓：支持城市与区域筛选，展示门店距离、仓位编号、容积、尺寸及租赁价格，结合实拍图片和视频帮助客户选择合适空间\n• 自助租赁下单：支持周租、月租、启用日期和租赁期限选择，并记录客户获知渠道，满足不同寄存周期的需求\n• 订单与用仓管理：展示租赁起止时间、签约状态，提供退仓、换仓、授权他人使用，以及物品清单、订单详情和用户协议等入口\n• 到店路径指引：提供人行、车行指引，结合视频与图文说明帮助客户找到门店并完成自助存取\n• 配套服务：提供信息认证、发票申请、意见反馈、美团／点评核销记录及任务领代金券等入口\n\n项目亮点：\n将物联网设备控制融入实际租赁业务，把选仓、下单、订单管理与智能解锁串联为完整的客户自助流程，减少人工交接环节，为多门店迷你仓提供便捷的数字化服务。',
     category: ProjectCategory.MINI_PROGRAM,
-    coverImage: cjhCardCover,
-    images: [cjh1, cjh4, cjh3, cjh5, cjh2, cjh6],
+    images: [cjhCardCover, cjh1, cjh4, cjh3, cjh5, cjh2, cjh6],
     link: '#',
     tags: ['物联网对接', '智能门锁', '自助下单', '滑动解锁', '仓储租赁'],
     date: '2026-09-30'
@@ -274,8 +267,7 @@ const PROJECT_DATA: Omit<Project, 'summary' | 'implementation'>[] = [
     title: '"航小鹭" 知识付费小程序',
     description: '📚 一款精细化权限管理的知识付费小程序，为教育机构提供完整的数字化解决方案。\n\n🔐 核心功能：\n• 三级用户权限体系（普通/VIP/教师），实现精细化管理\n• 资料权限智能管控，保障内容价值\n• 在线充值支付系统，支持多种支付方式\n• 资料商城模块，打造知识生态闭环\n\n💻 技术架构：前端基于 UniApp + TailwindCSS 实现跨端适配；后端采用 JWT 认证与自定义注解拦截，确保安全性。',
     category: ProjectCategory.MINI_PROGRAM,
-    coverImage: hxDeerCardCover,
-    images: [hxl1, hxl2, hxl3, hxl4, hxl5, hxl6, hxl7],
+    images: [hxDeerCardCover, hxl1, hxl2, hxl3, hxl4, hxl5, hxl6, hxl7],
     link: '#',
     tags: ['Vite', 'UniApp', 'TailwindCSS', '若依', '支付集成'],
     date: '2026-01-29'
@@ -285,8 +277,7 @@ const PROJECT_DATA: Omit<Project, 'summary' | 'implementation'>[] = [
     title: '"香后事" 殡葬预约小程序',
     description: '🏛️ 专业的公墓选址与预约 O2O 服务平台，为传统行业注入数字化活力。\n\n📍 核心能力：\n• 在线查看墓区位置，3D 可视化展示墓穴分布\n• 智能选穴预约系统，实时更新可用状态\n• 订单全生命周期管理，流程清晰透明\n• 攻克单穴/双穴复杂逻辑，实现精准状态同步\n\n⚡ 技术突破：解决了传统业务中复杂的墓穴类型判断与状态管理难题，大幅提升业务流程效率。',
     category: ProjectCategory.MINI_PROGRAM,
-    coverImage: xhAffairCardCover,
-    images: [xhs1, xhs2, xhs3, xhs4, xhs5, xhs6],
+    images: [xhAffairCardCover, xhs1, xhs2, xhs3, xhs4, xhs5, xhs6],
     link: '#',
     tags: ['Vite', 'UniApp', 'uView-Plus', '业务逻辑优化'],
     date: '2025-10-16'
@@ -296,8 +287,7 @@ const PROJECT_DATA: Omit<Project, 'summary' | 'implementation'>[] = [
     title: '互动营销活动 H5',
     description: '🎪 高性能互动营销 H5 页面，打造极致的用户体验。\n\n🎬 技术亮点：\n• 图片懒加载与防抖节流优化，性能表现优异\n• 完美适配低端移动设备，保证流畅运行\n\n🎮 互动玩法：\n• "分分乐"：趣味互动游戏，提升用户参与度\n• "迷宫"：创意挑战模式，增强品牌记忆\n\n📈 营销价值：通过有趣的互动形式，显著提升用户转化率与品牌传播效果。',
     category: ProjectCategory.H5,
-    coverImage: h5CampaignCardCover,
-    images: [ffl1, ffl2, migong1],
+    images: [h5CampaignCardCover, ffl1, ffl2, migong1],
     link: '#',
     tags: ['性能优化', 'GSAP'],
     date: '2025-12-05'
@@ -307,8 +297,7 @@ const PROJECT_DATA: Omit<Project, 'summary' | 'implementation'>[] = [
     title: '"易学通" 刷题考试系统 H5',
     description: '📖 一套完整的在线学习与考试系统 H5 应用，为教育机构提供智能化的刷题和考试解决方案。\n\n🎯 核心功能：\n• 海量题库管理系统，支持多种题型分类与标签\n• 智能刷题模式，自动记录错题与学习进度\n• 在线考试系统，支持计时、自动提交与成绩统计\n• 学习数据分析，可视化展示学习报告与知识薄弱点\n\n💻 技术实现：独立完成全栈开发，从前端界面到后端逻辑，从数据库设计到系统部署，全程把控项目质量。\n\n✨ 项目亮点：注重用户体验优化，确保在不同设备上流畅运行，为学员提供高效便捷的学习体验。',
     category: ProjectCategory.H5,
-    coverImage: yxtCardCover,
-    images: [yxt1, yxt2, yxt3, yxt4, yxt5, yxt6, yxt7, yxt8, yxt9, yxt10, yxt11, yxt12, yxt13],
+    images: [yxtCardCover, yxt1, yxt2, yxt3, yxt4, yxt5, yxt6, yxt7, yxt8, yxt9, yxt10, yxt11, yxt12, yxt13],
     link: '#',
     tags: ['全栈开发', '题库系统', '在线考试', '数据可视化'],
     date: '2023-04-15'
@@ -318,8 +307,7 @@ const PROJECT_DATA: Omit<Project, 'summary' | 'implementation'>[] = [
     title: '"贡茶" 在线点单网站',
     description: '🧋 贡茶奶茶店在线点单网站，为顾客提供便捷的在线下单服务。\n\n🛒 核心功能：\n• 精美的商品展示界面，清晰展示奶茶品类与价格\n• 购物车管理，支持商品添加、删除与数量修改\n• 订单提交系统，完整的下单流程体验\n• 响应式设计，完美适配 PC 端与移动端\n\n💻 技术实现：负责前端开发工作，使用现代化前端技术栈，打造流畅的用户交互体验。\n• 集成 Lottie 动画引擎，实现流畅丰富的动效，提升视觉体验\n\n🎨 设计亮点：注重界面美观性与易用性，让顾客轻松浏览商品并完成下单操作，提升品牌形象与用户体验。',
     category: ProjectCategory.H5,
-    coverImage: gongchaCardCover,
-    images: [gongcha1, gongcha2, gongchaVideo2, gongchaVideo1],
+    images: [gongchaCardCover, gongcha1, gongcha2, gongchaVideo2, gongchaVideo1],
     link: '#',
     tags: ['前端开发', '购物车', '响应式设计', '用户体验', 'Lottie'],
     date: '2023-09-01'
@@ -329,8 +317,7 @@ const PROJECT_DATA: Omit<Project, 'summary' | 'implementation'>[] = [
     title: '"高考志愿通" 志愿填报小程序',
     description: '🎓 专为高考学子打造的志愿填报辅助小程序，帮助学生科学合理地选择心仪院校。\n\n📊 核心功能：\n• 院校信息查询，快速检索目标院校详情\n• 历年分数线查询，了解录取趋势与难度\n• 智能志愿推荐，基于分数与兴趣匹配适合院校\n• 志愿方案管理，支持多套方案对比与调整\n\n💻 技术实现：负责前端开发工作，使用 UniApp 框架实现跨端适配，确保在微信小程序中流畅运行。\n\n✨ 项目价值：为高考学子提供专业、便捷的志愿填报工具，帮助他们做出更明智的选择，助力实现大学梦想。',
     category: ProjectCategory.MINI_PROGRAM,
-    coverImage: gkzytCardCover,
-    images: [gkzyt1, gkzyt2],
+    images: [gkzytCardCover, gkzyt1, gkzyt2],
     link: '#',
     tags: ['前端开发', 'UniApp', '数据展示', '用户体验'],
     date: '2024-11-09'
@@ -340,8 +327,7 @@ const PROJECT_DATA: Omit<Project, 'summary' | 'implementation'>[] = [
     title: '"还不知道吃什么" 生活助手小程序',
     description: '🍜 专为当代年轻人解决选择困难症和月光族问题而设计的生活助手小程序，提供有趣的决策工具和理财辅助功能。\n\n🎲 核心功能：\n• 3D小球趣味互动，通过有趣的互动效果随机抽取美食内容展示结果，帮助用户快速做出选择\n• 记账功能，记录日常收支，帮助用户管理财务，养成良好消费习惯\n• 卡路里计算功能，记录食物热量，辅助用户健康饮食管理\n• 智能决策系统，解决用户"今天吃什么"的纠结问题\n\n💡 项目价值：针对当代年轻人的纠结症和月光族问题提供综合解决方案，通过趣味化的互动形式和实用的功能工具，帮助用户做出更好的生活决策。\n\n✨ 设计亮点：3D小球互动效果增强用户体验趣味性，让决策过程变得轻松愉快。',
     category: ProjectCategory.MINI_PROGRAM,
-    coverImage: hbzdcsmCardCover,
-    images: [hbzdcsm3, hbzdcsm2, hbzdcsm1],
+    images: [hbzdcsmCardCover, hbzdcsm3, hbzdcsm2, hbzdcsm1],
     link: 'https://www.bilibili.com/video/BV1SK411B7vk/?share_source=copy_web&vd_source=f832e9d34cb770f4397a430b5217ef6e',
     tags: ['UniApp', '3D互动', '记账系统', '卡路里计算', '用户体验'],
     date: '2022-11-16'
@@ -361,8 +347,7 @@ const PROJECT_DATA: Omit<Project, 'summary' | 'implementation'>[] = [
     title: '"联线心动" 社交小程序',
     description: '💕 一款功能丰富的社交互动小程序，为用户提供多元化的社交体验与互动平台。\n\n🎯 核心功能：\n• 动态发布与管理，支持图文内容分享，打造个人社交空间\n• 点赞与评论系统，实现用户间的互动交流，增强社交粘性\n• 邀请功能，通过邀请好友扩大社交圈，提升平台活跃度\n• 订单管理，完善的订单系统支持各类社交服务交易\n• 提现功能，支持收益提现，为用户提供便捷的财务管理\n\n💻 技术实现：\n• 采用现代化小程序开发框架，确保流畅的用户体验\n• 完善的社交互动机制，支持实时消息推送与状态更新\n• 安全可靠的支付与提现系统，保障用户资金安全\n\n🎯 应用价值：为用户打造一个集社交、互动、交易于一体的综合性社交平台，通过丰富的功能提升用户参与度与平台活跃度。',
     category: ProjectCategory.MINI_PROGRAM,
-    coverImage: lxxdCardCover,
-    images: [lxxd1, lxxd2, lxxd3, lxxd4, lxxd5, lxxd6, lxxd7, lxxd8, lxxd9, lxxd10, lxxd11, lxxd12],
+    images: [lxxdCardCover, lxxd1, lxxd2, lxxd3, lxxd4, lxxd5, lxxd6, lxxd7, lxxd8, lxxd9, lxxd10, lxxd11, lxxd12],
     link: '#',
     tags: ['社交', '动态发布', '互动', '订单管理', '提现系统'],
     date: '2024-04-20'

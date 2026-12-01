@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { Project, ProjectCategory } from '../types';
 import Carousel from './Carousel';
@@ -12,8 +12,6 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   const { m } = useI18n();
   const localized = useLocalizedProject(project);
   const formatDate = useFormatDate();
-  const { coverImage, images } = localized;
-  const cardImages = useMemo(() => coverImage ? [coverImage, ...images] : images, [coverImage, images]);
 
   // 小程序和H5都使用手机竖屏尺寸
   const isMobile = localized.category === ProjectCategory.MINI_PROGRAM || localized.category === ProjectCategory.H5;
@@ -21,7 +19,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   return (
     <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-blue-50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-[506px]">
       <Link to={`/project/${localized.id}`} className="relative h-56 shrink-0 w-full cursor-pointer overflow-hidden bg-slate-50">
-        <Carousel images={cardImages} isMobile={isMobile} />
+        <Carousel images={localized.images} isMobile={isMobile} />
         <div className="absolute top-3 left-3 pointer-events-none">
           <span className="px-3 py-1 bg-blue-600/90 text-white text-[10px] font-bold uppercase tracking-wider rounded-full backdrop-blur-sm">
             {m.categories[localized.category] ?? localized.category}

@@ -20,7 +20,6 @@ export interface Project {
   title: string;
   description: string;
   category: ProjectCategory;
-  coverImage?: string;
   images: string[];
   link: string;
   tags: string[];
