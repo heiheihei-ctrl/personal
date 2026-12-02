@@ -6,6 +6,7 @@
 import { rooms } from './galleryRooms';
 import type { Room } from './galleryRooms';
 import type { SceneControls, SceneView } from './RoomScene';
+import { buildRetailShowroom, retailOverviewDistance } from './retailShowroom';
 
 const ink = '#090e0c';
 
@@ -51,28 +52,44 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
 
   const lobby = makeSpace('#a3c47c', ink);
   const renderRoom = (room: Room) => {
-    const scene = makeSpace(room.color, '#101815');
+    const retail = room.id === 'shopify';
+    const scene = retail ? new Scene() : makeSpace(room.color, '#101815');
+    const bays = retail ? buildRetailShowroom({
+      scene, count: room.exhibits.length, accent: room.color, keep,
+    }) : [];
+    if (retail) {
+      scene.background = new Color('#161e1b');
+    }
     const panels = room.exhibits.map((project, index) => {
       const single = room.exhibits.length === 1;
       const lane = index % 2 === 0 ? -1 : 1;
       const row = Math.floor(index / 2);
       const display = new Group();
+      const bay = bays[index];
       const lanes = [3.2, 1.6, 3.5];
       const heights = [2.0, 3.7, 5.25];
       const depth = -2 - row * 3.8;
       display.position.set(single ? 0 : lane * lanes[row], heights[row] + (index % 2) * 0.26, depth);
       display.rotation.y = single ? 0 : -lane * (0.25 + row * 0.05);
-      const width = single ? 4.8 : 3.34;
+      const width = bay?.width ?? (single ? 4.8 : 3.34);
       const height = width / 1.67;
-      box(display, width + 0.12, height + 0.12, 0.14, room.color, 0, 0, -0.07);
+      if (bay) {
+        display.position.copy(bay.position);
+        display.rotation.y = -bay.angle;
+      } else {
+        box(display, width + 0.12, height + 0.12, 0.14, room.color, 0, 0, -0.07);
+      }
       const material = keep(new MeshBasicMaterial({ color: '#263b2c' }));
       const artwork = new Mesh(keep(new PlaneGeometry(width, height)), material);
       artwork.position.z = 0.015;
       display.add(artwork);
       scene.add(display);
-      return { project, display, material, artwork, y: display.position.y, rest: display.quaternion.clone(), requested: false };
+      return {
+        project, display, material, artwork, highlight: bay?.highlight,
+        y: display.position.y, rest: display.quaternion.clone(), requested: false,
+      };
     });
-    for (const z of [6, -3, -9, -15, -21]) {
+    for (const z of retail ? [] : [6, -3, -9, -15, -21]) {
       for (const x of [-6.4, 6.4]) {
         box(scene, 0.62, 7, 0.68, '#26352d', x, 3.5, z);
         box(scene, 0.04, 6.5, 0.06, room.color, x - Math.sign(x) * 0.2, 3.2, z + 0.36);
@@ -81,7 +98,7 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
       box(scene, 12.2, 0.04, 0.06, room.color, 0, 6.68, z + 0.36);
     }
     const target = keep(new WebGLRenderTarget(288, 198, { minFilter: LinearFilter, depthBuffer: true }));
-    return { room, scene, panels, target, dirty: true };
+    return { room, scene, panels, target, retail, dirty: true };
   };
 
   const spaces = rooms.map(renderRoom);
@@ -147,6 +164,12 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
   let focusOrigin: { position: Vector3; aim: Vector3 } | undefined;
 
   function roomOverview(position: Vector3, lookAt: Vector3) {
+    if (active?.retail) {
+      const distance = retailOverviewDistance(active.panels.length, camera.aspect, camera.fov);
+      position.set(0, 3.45, distance);
+      lookAt.set(0, 2.95, -11.6);
+      return;
+    }
     position.set(0, compact ? 4.2 : 3.95, compact ? 14.7 : 9.1);
     lookAt.set(0, 3.45, -7);
   }
@@ -173,8 +196,11 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
           arriving.target.setSize(288, 198);
           arriving.space.dirty = true;
           active = arriving.space;
-          camera.position.set(0, 3.05, compact ? 16.2 : 11);
-          aim.set(0, 3.05, -7);
+          if (active.retail) roomOverview(camera.position, aim);
+          else {
+            camera.position.set(0, 3.05, compact ? 16.2 : 11);
+            aim.set(0, 3.05, -7);
+          }
           moveToView(580);
         }
       }
@@ -193,7 +219,15 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
           portal.target.setSize(Math.min(900, Math.round(420 * camera.aspect)), 420);
         }
         previewCamera.position.set(0, 3.05, crossing ? compact ? 16.2 : 11 : 7.3);
-        previewCamera.lookAt(0, 3.05, -7);
+        if (portal.retail) {
+          const distance = retailOverviewDistance(
+            portal.panels.length, previewCamera.aspect, previewCamera.fov,
+          );
+          previewCamera.position.set(0, 3.45, distance);
+          previewCamera.lookAt(0, 2.95, -11.6);
+        } else {
+          previewCamera.lookAt(0, 3.05, -7);
+        }
         if (!crossing) portal.panels.forEach(({ display, material }) => { display.visible = Boolean(material.map); });
         renderer.setRenderTarget(portal.target);
         renderer.render(portal.scene, previewCamera);
@@ -205,7 +239,8 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
     if (active) {
       active.panels.forEach((panel, index) => {
         panel.display.position.y = panel.y;
-        if (!motion.matches && !view.selected) {
+        if (panel.highlight) panel.highlight.visible = panel.project === view.selected;
+        if (!active?.retail && !motion.matches && !view.selected) {
           panel.display.position.y += Math.sin(now / 630 + index * 1.8) * 0.11;
         }
       });
@@ -233,12 +268,12 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
     camera.lookAt(offset);
     active?.panels.forEach((panel) => {
       panel.display.quaternion.copy(panel.rest);
-      if (panel.project === view.selected) {
+      if (!active?.retail && panel.project === view.selected) {
         panel.display.quaternion.slerp(camera.quaternion, focusBlend);
       }
     });
     renderer.render(active?.scene ?? lobby, camera);
-    if (runner.visible || flying || (active && !motion.matches && !view.selected)) requestDraw();
+    if (runner.visible || flying || (active && !active.retail && !motion.matches && !view.selected)) requestDraw();
   };
 
   function requestDraw() {
@@ -266,7 +301,7 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
       targetAim.copy(selected.display.position);
       targetAim.y = selected.y;
       const focusDistance = compact ? 6.3 : 4.65;
-      if (approachFromCurrentView) {
+      if (approachFromCurrentView && !active?.retail) {
         const distance = camera.position.distanceTo(targetAim);
         // Follow the current line of sight instead of swinging around to the front of the panel.
         const remaining = Math.min(focusDistance, distance * 0.78);
