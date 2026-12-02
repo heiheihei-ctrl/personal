@@ -70,7 +70,7 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
       artwork.position.z = 0.015;
       display.add(artwork);
       scene.add(display);
-      return { project, display, material, artwork, y: display.position.y, requested: false };
+      return { project, display, material, artwork, y: display.position.y, rest: display.quaternion.clone(), requested: false };
     });
     for (const z of [6, -3, -9, -15, -21]) {
       for (const x of [-6.4, 6.4]) {
@@ -143,13 +143,21 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
   let sweepStart = 0;
   let yaw = 0;
   let pitch = 0;
-  let driftUntil = 0;
+  let focusPullback = 0;
+  let focusOrigin: { position: Vector3; aim: Vector3 } | undefined;
+
+  function roomOverview(position: Vector3, lookAt: Vector3) {
+    position.set(0, compact ? 4.2 : 3.95, compact ? 14.7 : 9.1);
+    lookAt.set(0, 3.45, -7);
+  }
 
   const draw = (now: number) => {
     frame = 0;
+    let focusBlend = 1 - focusPullback;
     if (flying) {
       const progress = Math.min(1, (now - flying.started) / flying.duration);
       const smooth = progress * progress * (3 - 2 * progress);
+      focusBlend *= smooth;
       camera.position.lerpVectors(start, target, smooth);
       aim.lerpVectors(startAim, targetAim, smooth);
       if (flying.enter) {
@@ -197,9 +205,8 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
     if (active) {
       active.panels.forEach((panel, index) => {
         panel.display.position.y = panel.y;
-        if (!motion.matches && !view.selected && now < driftUntil) {
-          const strength = Math.min(1, (driftUntil - now) / 600);
-          panel.display.position.y += Math.sin(now / 630 + index * 1.8) * 0.11 * strength;
+        if (!motion.matches && !view.selected) {
+          panel.display.position.y += Math.sin(now / 630 + index * 1.8) * 0.11;
         }
       });
     }
@@ -224,8 +231,14 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
     }
     offset.set(yaw, pitch, 0).add(aim);
     camera.lookAt(offset);
+    active?.panels.forEach((panel) => {
+      panel.display.quaternion.copy(panel.rest);
+      if (panel.project === view.selected) {
+        panel.display.quaternion.slerp(camera.quaternion, focusBlend);
+      }
+    });
     renderer.render(active?.scene ?? lobby, camera);
-    if (runner.visible || flying || (active && !motion.matches && !view.selected && now < driftUntil)) requestDraw();
+    if (runner.visible || flying || (active && !motion.matches && !view.selected)) requestDraw();
   };
 
   function requestDraw() {
@@ -247,15 +260,22 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
     }));
   }
 
-  function moveToView(duration: number) {
+  function moveToView(duration: number, approachFromCurrentView = false) {
     const selected = active?.panels.find(({ project }) => project === view.selected);
     if (selected) {
       targetAim.copy(selected.display.position);
       targetAim.y = selected.y;
-      target.set(0, 0, compact ? 6.3 : 4.65).applyQuaternion(selected.display.quaternion).add(targetAim);
+      const focusDistance = compact ? 6.3 : 4.65;
+      if (approachFromCurrentView) {
+        const distance = camera.position.distanceTo(targetAim);
+        // Follow the current line of sight instead of swinging around to the front of the panel.
+        const remaining = Math.min(focusDistance, distance * 0.78);
+        target.lerpVectors(targetAim, camera.position, distance ? remaining / distance : 1);
+      } else {
+        target.set(0, 0, focusDistance).applyQuaternion(selected.rest).add(targetAim);
+      }
     } else if (active) {
-      target.set(0, compact ? 4.2 : 3.95, compact ? 14.7 : 9.1);
-      targetAim.set(0, 3.45, -7);
+      roomOverview(target, targetAim);
     } else {
       target.set(0, compact ? 4.76 : 3.35, compact ? 14.5 : 11.2);
       targetAim.set(0, compact ? 4.76 : 3.35, 0);
@@ -279,12 +299,18 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
       flying.enter.space.dirty = true;
     }
     const entering = !active && portals.find(({ room }) => room === next.room);
+    const focusingInRoom = Boolean(active && active.room === next.room && next.selected);
+    if (focusingInRoom) {
+      aim.x += yaw;
+      aim.y += pitch;
+    }
     view = next;
+    focusPullback = 0;
+    focusOrigin = undefined;
     hover = undefined;
     host.style.cursor = '';
     yaw = 0;
     pitch = 0;
-    driftUntil = performance.now() + 4300;
     const nextSpace = spaces.find(({ room }) => room === next.room);
     nextSpace?.panels.forEach((panel) => load(panel, nextSpace));
     if (entering && !motion.matches) {
@@ -298,7 +324,7 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
       requestDraw();
     } else {
       active = nextSpace;
-      moveToView(520);
+      moveToView(520, focusingInRoom);
     }
   }
 
@@ -314,7 +340,7 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
       group.position.set(column * (compact ? 3.8 : 4.15), (compact ? 7.5 : 4.78) - Math.floor(index / columns) * 2.75, 0);
     });
     renderer.setSize(width, height);
-    if (!flying?.enter) moveToView(0);
+    if (!flying?.enter && focusPullback === 0) moveToView(0);
     requestDraw();
   };
 
@@ -326,16 +352,26 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
     return ray.intersectObjects(surfaces)[0]?.object;
   }
 
-  let origin: { x: number; y: number; moved: boolean } | undefined;
+  let origin: { x: number; y: number; yaw: number; pitch: number; pullback: number; moved: boolean } | undefined;
   const onDown = (event: PointerEvent) => {
-    origin = { x: event.clientX, y: event.clientY, moved: false };
+    origin = { x: event.clientX, y: event.clientY, yaw, pitch, pullback: focusPullback, moved: false };
     host.setPointerCapture(event.pointerId);
   };
   const onMove = (event: PointerEvent) => {
-    if (origin && Math.hypot(event.clientX - origin.x, event.clientY - origin.y) > 5 && active && !view.selected) {
+    if (active && origin && (origin.moved || Math.hypot(event.clientX - origin.x, event.clientY - origin.y) > 5)) {
       origin.moved = true;
-      yaw = Math.max(-3, Math.min(3, (origin.x - event.clientX) / 55));
-      pitch = Math.max(-1.4, Math.min(1.4, (event.clientY - origin.y) / 85));
+      if (view.selected) {
+        flying = undefined;
+        focusOrigin ??= { position: camera.position.clone(), aim: aim.clone() };
+        const travel = Math.hypot(event.clientX - origin.x, event.clientY - origin.y);
+        const pullbackTravel = Math.min(130, host.clientWidth * 0.28);
+        focusPullback = Math.min(1, Math.max(focusPullback, origin.pullback + travel / pullbackTravel));
+        roomOverview(target, targetAim);
+        camera.position.lerpVectors(focusOrigin.position, target, focusPullback);
+        aim.lerpVectors(focusOrigin.aim, targetAim, focusPullback);
+      }
+      yaw = Math.max(-3, Math.min(3, origin.yaw + (origin.x - event.clientX) / 55));
+      pitch = Math.max(-1.4, Math.min(1.4, origin.pitch + (event.clientY - origin.y) / 85));
       requestDraw();
       return;
     }

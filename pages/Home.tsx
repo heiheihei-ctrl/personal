@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Gallery from '../components/Gallery';
 import { projects, rooms } from '../components/galleryRooms';
@@ -14,10 +15,10 @@ function ProjectIndexEntry({ project }: { project: Project }) {
       <Link className="gallery-index-entry" to={'/project/' + item.id}>
         <img src={item.images[0]} alt="" loading="lazy" decoding="async" />
         <div>
-          <p>{m.categories[item.category]} ? {formatDate(item.date)}</p>
+          <p>{m.categories[item.category]} · {formatDate(item.date)}</p>
           <h2>{item.title}</h2>
         </div>
-        <span aria-hidden="true">?</span>
+        <span aria-hidden="true">↗</span>
       </Link>
     </li>
   );
@@ -26,7 +27,15 @@ function ProjectIndexEntry({ project }: { project: Project }) {
 export default function Home() {
   const { m, lang } = useI18n();
   const [params, setParams] = useSearchParams();
-  if (params.get('view') !== 'list') return <main><Gallery /></main>;
+  const listView = params.get('view') === 'list';
+
+  // The gallery and the index share the same pathname, so the router keeps the
+  // old scroll offset. Entering the index should start at the top of the page.
+  useEffect(() => {
+    if (listView) window.scrollTo(0, 0);
+  }, [listView]);
+
+  if (!listView) return <main><Gallery /></main>;
 
   const category = rooms.find(({ id }) => id === params.get('category'));
   const filtered = category?.exhibits ?? projects;

@@ -117,7 +117,9 @@ export default function Gallery() {
         {selected && !ready && <ExhibitDetail project={selected} onClose={() => show(room)} />}
         <div className="gallery-stage-controls">
           <p>{room
-            ? ready && !selected ? (zh ? '拖动环顾 · 点击展品聚焦' : 'Drag to look around · Select an exhibit to focus') : null
+            ? ready && (selected
+              ? zh ? '拖动环顾' : 'Drag to look around'
+              : zh ? '拖动环顾 · 点击展品聚焦' : 'Drag to look around · Select an exhibit to focus')
             : zh ? `打开任意传送门 · ${projects.length} 件作品` : `Choose a portal · ${projects.length} projects`}</p>
           <div className="gallery-stage-options">
             {room ? room.exhibits.map((project) => (
