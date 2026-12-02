@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import wechatQr from '../assets/wechat-qr.png';
 import { useI18n } from '../i18n';
+import VisitCounter from './VisitCounter';
 
 const Footer: React.FC = () => {
   const { m } = useI18n();
@@ -39,7 +40,10 @@ const Footer: React.FC = () => {
         </div>
 
         <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 text-[11px] font-medium tracking-wide">
-          <p className="uppercase">© {new Date().getFullYear()} YY Studio / {m.about.name}. {m.footer.rights}</p>
+          <p className="uppercase">
+            © {new Date().getFullYear()} YY Studio / {m.about.name}. {m.footer.rights}
+            <VisitCounter />
+          </p>
           <div className="flex items-center space-x-1">
             <span>{m.footer.built}</span>
             <span className="text-red-500">❤️</span>
