@@ -6,7 +6,9 @@
 import { rooms } from './galleryRooms';
 import type { Room } from './galleryRooms';
 import type { SceneControls, SceneView } from './RoomScene';
-import { buildRetailShowroom, retailOverviewDistance } from './retailShowroom';
+import {
+  lightRetailShowroom, loadRetailShowroom, retailDisplay, retailOverview, retailWidth,
+} from './retailShowroom';
 
 const ink = '#090e0c';
 
@@ -54,38 +56,35 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
   const renderRoom = (room: Room) => {
     const retail = room.id === 'shopify';
     const scene = retail ? new Scene() : makeSpace(room.color, '#101815');
-    const bays = retail ? buildRetailShowroom({
-      scene, count: room.exhibits.length, accent: room.color, keep,
-    }) : [];
-    if (retail) {
-      scene.background = new Color('#161e1b');
-    }
+    if (retail) lightRetailShowroom(scene);
     const panels = room.exhibits.map((project, index) => {
       const single = room.exhibits.length === 1;
       const lane = index % 2 === 0 ? -1 : 1;
       const row = Math.floor(index / 2);
       const display = new Group();
-      const bay = bays[index];
       const lanes = [3.2, 1.6, 3.5];
       const heights = [2.0, 3.7, 5.25];
       const depth = -2 - row * 3.8;
       display.position.set(single ? 0 : lane * lanes[row], heights[row] + (index % 2) * 0.26, depth);
       display.rotation.y = single ? 0 : -lane * (0.25 + row * 0.05);
-      const width = bay?.width ?? (single ? 4.8 : 3.34);
+      const width = retail ? retailWidth : single ? 4.8 : 3.34;
       const height = width / 1.67;
-      if (bay) {
-        display.position.copy(bay.position);
-        display.rotation.y = -bay.angle;
+      if (retail) {
+        display.position.copy(retailDisplay(index, room.exhibits.length));
+        display.rotation.y = 0;
       } else {
         box(display, width + 0.12, height + 0.12, 0.14, room.color, 0, 0, -0.07);
       }
+      const trim = retail
+        ? box(display, width + 0.08, height + 0.08, 0.06, '#252929', 0, 0, -0.025)
+        : undefined;
       const material = keep(new MeshBasicMaterial({ color: '#263b2c' }));
       const artwork = new Mesh(keep(new PlaneGeometry(width, height)), material);
       artwork.position.z = 0.015;
       display.add(artwork);
       scene.add(display);
       return {
-        project, display, material, artwork, highlight: bay?.highlight,
+        project, display, material, artwork, trim,
         y: display.position.y, rest: display.quaternion.clone(), requested: false,
       };
     });
@@ -160,14 +159,15 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
   let sweepStart = 0;
   let yaw = 0;
   let pitch = 0;
+  let retailHover: Mesh | undefined;
   let focusPullback = 0;
   let focusOrigin: { position: Vector3; aim: Vector3 } | undefined;
 
   function roomOverview(position: Vector3, lookAt: Vector3) {
     if (active?.retail) {
-      const distance = retailOverviewDistance(active.panels.length, camera.aspect, camera.fov);
-      position.set(0, 3.45, distance);
-      lookAt.set(0, 2.95, -11.6);
+      const overview = retailOverview(camera.aspect);
+      position.set(0, 3.4, overview.depth);
+      lookAt.copy(overview.aim);
       return;
     }
     position.set(0, compact ? 4.2 : 3.95, compact ? 14.7 : 9.1);
@@ -220,11 +220,11 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
         }
         previewCamera.position.set(0, 3.05, crossing ? compact ? 16.2 : 11 : 7.3);
         if (portal.retail) {
-          const distance = retailOverviewDistance(
-            portal.panels.length, previewCamera.aspect, previewCamera.fov,
-          );
-          previewCamera.position.set(0, 3.45, distance);
-          previewCamera.lookAt(0, 2.95, -11.6);
+          const overview = retailOverview(previewCamera.aspect);
+          previewCamera.fov = overview.fov;
+          previewCamera.updateProjectionMatrix();
+          previewCamera.position.set(0, 3.4, overview.depth);
+          previewCamera.lookAt(overview.aim);
         } else {
           previewCamera.lookAt(0, 3.05, -7);
         }
@@ -237,9 +237,12 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
     }
 
     if (active) {
+      const accent = active.room.color;
       active.panels.forEach((panel, index) => {
         panel.display.position.y = panel.y;
-        if (panel.highlight) panel.highlight.visible = panel.project === view.selected;
+        panel.trim?.material.color.set(
+          panel.artwork === retailHover || panel.project === view.selected ? accent : '#252929',
+        );
         if (!active?.retail && !motion.matches && !view.selected) {
           panel.display.position.y += Math.sin(now / 630 + index * 1.8) * 0.11;
         }
@@ -296,6 +299,8 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
   }
 
   function moveToView(duration: number, approachFromCurrentView = false) {
+    camera.fov = active?.retail ? retailOverview(camera.aspect).fov : 44;
+    camera.updateProjectionMatrix();
     const selected = active?.panels.find(({ project }) => project === view.selected);
     if (selected) {
       targetAim.copy(selected.display.position);
@@ -339,6 +344,7 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
       aim.x += yaw;
       aim.y += pitch;
     }
+    retailHover = undefined;
     view = next;
     focusPullback = 0;
     focusOrigin = undefined;
@@ -387,14 +393,24 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
     return ray.intersectObjects(surfaces)[0]?.object;
   }
 
-  let origin: { x: number; y: number; yaw: number; pitch: number; pullback: number; moved: boolean } | undefined;
+  let origin: {
+    x: number; y: number; yaw: number; pitch: number; pullback: number;
+    moved: boolean;
+  } | undefined;
   const onDown = (event: PointerEvent) => {
-    origin = { x: event.clientX, y: event.clientY, yaw, pitch, pullback: focusPullback, moved: false };
+    origin = {
+      x: event.clientX, y: event.clientY, yaw, pitch, pullback: focusPullback,
+      moved: false,
+    };
     host.setPointerCapture(event.pointerId);
   };
   const onMove = (event: PointerEvent) => {
     if (active && origin && (origin.moved || Math.hypot(event.clientX - origin.x, event.clientY - origin.y) > 5)) {
       origin.moved = true;
+      if (active.retail) {
+        retailHover = undefined;
+        host.style.cursor = 'grabbing';
+      }
       if (view.selected) {
         flying = undefined;
         focusOrigin ??= { position: camera.position.clone(), aim: aim.clone() };
@@ -410,6 +426,15 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
       requestDraw();
       return;
     }
+    if (active?.retail && !flying) {
+      const artwork = active.panels.find((panel) => panel.artwork === pointedAt(event))?.artwork;
+      host.style.cursor = artwork ? 'pointer' : 'grab';
+      if (retailHover !== artwork) {
+        retailHover = artwork;
+        requestDraw();
+      }
+      return;
+    }
     if (active || flying) return;
     const current = portals.find(({ surface }) => surface === pointedAt(event));
     host.style.cursor = current ? 'pointer' : '';
@@ -421,6 +446,7 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
   const onUp = (event: PointerEvent) => {
     const click = origin && !origin.moved && !flying;
     origin = undefined;
+    if (active?.retail) host.style.cursor = 'grab';
     if (!click) return;
     const object = pointedAt(event);
     const project = active?.panels.find(({ artwork }) => artwork === object)?.project;
@@ -431,11 +457,32 @@ export function mountGallery(host: HTMLElement, initial: SceneView, controls: Sc
   const clear = () => { origin = undefined; };
   const clearHover = () => {
     hover = undefined;
+    retailHover = undefined;
     host.style.cursor = '';
     requestDraw();
   };
 
   spaces.forEach((space) => space.panels.slice(0, space === active ? undefined : 2).forEach((panel) => load(panel, space)));
+  const retailSpace = spaces.find(({ retail }) => retail);
+  if (retailSpace) {
+    const modelResources = new Set<{ dispose: () => void }>();
+    void loadRetailShowroom((resource) => {
+      modelResources.add(resource);
+      return resource;
+    }).then((model) => {
+      if (disposed) {
+        modelResources.forEach((resource) => resource.dispose());
+        return;
+      }
+      modelResources.forEach(keep);
+      retailSpace.scene.add(model);
+      retailSpace.dirty = true;
+      requestDraw();
+    }).catch((error: unknown) => {
+      modelResources.forEach((resource) => resource.dispose());
+      if (!disposed) console.error('Could not load the Fab retail showroom model.', error);
+    });
+  }
   resize();
   const observer = new ResizeObserver(resize);
   observer.observe(host);

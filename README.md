@@ -58,6 +58,8 @@ assets/                  screenshots (heavy PNGs converted to WebP)
 
 To add a project, add an entry to `constants.tsx` + `projectSummaries.ts`, then its English version to `en.ts`.
 
+The retail showroom uses [VR Exhibition Gallery Baked by Christy Hsu](https://www.fab.com/listings/3922d2eb-efef-49a9-9017-ee510c6260b5).
+
 ## Contact
 
 - Email: 19154916318@163.com
