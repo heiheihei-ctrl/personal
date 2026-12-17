@@ -12,6 +12,7 @@ const surface = $('#surface')
 const panel = $('#panel')
 const sheet = $('.sheet')
 const viewer = $('#viewer')
+const brief = $('#brief')
 const resumePath = 'public/yingyi-qian-resume.pdf'
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const whisper = $('#whisper')
@@ -58,7 +59,7 @@ $('#hints').onclick = event => {
 const baseState = { scene:'island', layers:[] }
 let state = history.state?.yingyi || baseState
 const topLayer = () => state.layers.at(-1)
-const current = () => state.layers.findLast(v => v.name !== 'viewer')
+const current = () => state.layers.findLast(v => v.name !== 'viewer' && v.name !== 'brief')
 function storeState(next, push = false) {
   state = next
   history[push ? 'pushState' : 'replaceState']({yingyi:state}, '')
@@ -105,12 +106,14 @@ function render() {
     $('#location').textContent = desk ? '已进入工作室。选择桌面物件开始探索。' : '已回到小岛'
     $(desk ? '.monitor' : '.hero-actions .primary').focus({preventScroll:true})
   }
-  if (topLayer()?.name === 'viewer') {
+  const overlay = topLayer()?.name
+  if (overlay === 'viewer' || overlay === 'brief') {
     if (!surface.open) drawPanel()
-    return openViewer()
+    return overlay === 'viewer' ? openViewer() : openBrief()
   }
-  if (viewer.open) {
-    viewer.close()
+  if (viewer.open || brief.open) {
+    if (viewer.open) viewer.close()
+    if (brief.open) brief.close()
     if (current()?.name === 'case') return
   }
   if (current()) drawPanel()
@@ -154,20 +157,18 @@ const projectLink = (id,label) =>
   `<button class="link" data-project="${id}">${label} ${icon('arrow')}</button>`
 const opener = (name,label) => `<button class="link" data-open="${name}">${label} ${icon('up-right')}</button>`
 function drawAbout({tab, flipped}) {
+  // A saved history entry may still point to the former third tab.
+  tab = Math.min(tab, 1)
   const notes = [
-    `<h3>第一次用它的人，会在哪里停下来？</h3>
-     <p>老师打开一份课件时，我想让她一眼看到免费能下载多少。在多人画布里，我希望同事说「看这里」时，大家都能找到同一个节点。</p>
-     <p>我习惯先观察，再动手。把这些小小的迟疑解决掉，是我写代码时最开心的部分。</p>
-     ${projectLink('hx-deer','看看航小鹭的下载设计')}`,
     `<h3>从前端交互到服务上线</h3><dl>
       <dt>前端与交互</dt><dd>TypeScript · React · Vue · Canvas · UniApp</dd>
       <dt>后端与服务</dt><dd>Node.js · Express · Spring Boot · Laravel</dd>
       <dt>电商与工具</dt><dd>Shopify · GraphQL · Git · Codex</dd></dl>
-      ${projectLink('tai','看看我做的 AI 画布')}`,
-    `<h3>一张平面图，怎么变成一个盒子？</h3>
-      <p>我喜欢把好奇心做成可以上手玩的小工具。比如在刀版工坊里，拉动滑杆就能看见纸盒一点点折起来。</p>
-      <p>工作之外，我也在探索 Three.js、Astro、Next.js 和 AI Agent。</p>
-      ${projectLink('packaging-workshop','亲手折一个盒子')}`
+      ${projectLink('tai','查看 TAI 协作画布')}`,
+    `<h3>3D 可视化与 AI 应用</h3>
+      <p>近期学习方向包括 Three.js 三维交互、Astro 与 Next.js 网站开发，以及 AI Agent 工作流设计。</p>
+      <p>刀版工坊将二维刀版与三维盒体放在同一界面，通过折叠进度演示纸盒从展开到成型的过程。</p>
+      ${projectLink('packaging-workshop','体验刀版工坊')}`
   ]
   panel.innerHTML = `<div class="portrait-page">
     <button class="polaroid ${flipped?'flip':''}" data-flip aria-label="翻转照片" aria-pressed="${!!flipped}" title="翻转照片">
@@ -179,7 +180,7 @@ function drawAbout({tab, flipped}) {
     <div class="portrait-note">
       <p class="eyebrow">About me</p><h2 id="panel-title">钱盈熠 <small>INFJ</small></h2>
       <p class="job">全栈开发工程师<span>三年开发经验</span></p>
-      ${tabs(['我的视角','技术栈','最近在学'],tab)}<div class="note">${notes[tab]}</div>
+      ${tabs(['技术栈','最近在学'],tab)}<div class="note">${notes[tab]}</div>
     </div></div>`
 }
 function drawExperience({tab}) {
@@ -197,10 +198,10 @@ function drawAward() {
     ${projectLink('xypt','看看传智杯参赛作品')}</div>`
 }
 function drawResume() {
-  panel.innerHTML = `<div class="resume"><p class="eyebrow">Résumé</p><h2 id="panel-title">我的简历</h2>
+  panel.innerHTML = `<div class="resume"><p class="eyebrow">Résumé</p><h2 id="panel-title">个人简历</h2>
     <div class="paper"><img src="public/images/yingyi.webp" alt="钱盈熠">
       <div><h3>钱盈熠</h3><p>全栈开发工程师 · 三年开发经验</p></div>
-    </div><p>从需求分析和技术选型，到开发、联调和上线维护。我关注复杂交互的可用性，也持续跟进产品上线后的表现。</p>
+    </div><p>具备从需求分析、技术选型到开发、联调和部署上线的全流程经验，关注复杂交互的可用性与线上性能。</p>
     ${tagLine(['React','Vue','TypeScript','Node.js','UniApp','Shopify'])}
     <div class="related">${opener('experience','工作与学习')}${opener('award','荣誉与证书')}${opener('work','作品集')}</div>
     <a class="btn primary" href="${resumePath}" target="_blank" rel="noopener" ${location.protocol === 'file:' ? '' : 'download="钱盈熠-全栈开发工程师.pdf"'}>${location.protocol === 'file:' ? '查看原版 PDF '+icon('up-right') : '下载完整简历 '+icon('download')}</a></div>`
@@ -296,7 +297,7 @@ document.addEventListener('click', event => {
     speak(btn,'送你一朵小雏菊，愿你今天也有好心情。')
   }
 })
-for (const el of [surface, viewer]) {
+for (const el of [surface, viewer, brief]) {
   el.oncancel = event => { event.preventDefault(); back() }
   el.addEventListener('click',event => {
     if (event.target === el) back()

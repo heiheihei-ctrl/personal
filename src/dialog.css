@@ -163,6 +163,12 @@ dialog .circle:hover { background:var(--chip); color:var(--accent-deep) }
   .postcard figure img { width:150px }
   .link { font-size:13px; padding:3px 0 }
 }
+@media (max-height:350px) and (orientation:landscape) {
+  .note h3:has(+dl) { display:none }
+  .note dd { margin-bottom:2px }
+  .note .link { margin-top:2px }
+  .portrait-page { padding-block:9px }
+}
 @media (max-height:630px) and (orientation:portrait) {
   #panel p,#panel dl { font-size:13px; line-height:1.65 }
   #panel h3 { font-size:16px; margin-bottom:6px }

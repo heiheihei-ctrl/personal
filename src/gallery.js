@@ -87,10 +87,28 @@ function setChapter() {
   const {tab} = current()
   $$('[data-tab]',panel).forEach((button,i) => button.setAttribute('aria-pressed',String(tab===i)))
   $('.chapter').innerHTML = [
-    `<h3>${item.question}</h3><p>${item.intro}</p>`,
-    item.steps.map(step => `<p><strong>${step.title}</strong>${step.text}</p>`).join(''),
-    `<p>${item.outcome}</p>${item.url ? `<a class="link" href="${item.url}" target="_blank" rel="noopener noreferrer">访问项目 ${icon('up-right')}</a>` : ''}`
+    `<p>${item.intro}</p><button class="link" data-open="brief" aria-haspopup="dialog">查看完整介绍 ${icon('arrow')}</button>`,
+    `<ol class="implementation">${item.implementation.map(step => `<li>${step}</li>`).join('')}</ol>`,
+    `<dl class="results">
+      <dt>项目需求</dt><dd>${item.problem}</dd>
+      <dt>负责内容</dt><dd>${item.responsibility}</dd>
+      <dt>项目成果</dt><dd>${item.outcome}</dd></dl>
+      ${item.url ? `<a class="link" href="${item.url}" target="_blank" rel="noopener noreferrer">访问项目 ${icon('up-right')}</a>` : ''}`
   ][tab]
+}
+function openBrief() {
+  const item = activeProject()
+  const article = $('article', brief)
+  $('video',panel)?.pause()
+  $('#brief-title').textContent = item.fullTitle
+  article.innerHTML = `<p>${item.intro}</p>
+    ${item.sections.map(({heading,text,points}) => `<section>
+      <h3>${heading}</h3>
+      ${text ? `<p>${text}</p>` : ''}
+      ${points ? `<ul>${points.map(point => `<li>${point}</li>`).join('')}</ul>` : ''}
+    </section>`).join('')}`
+  brief.showModal()
+  article.scrollTop = 0
 }
 function switchProject(step) {
   const collection = projectsIn(current().category)

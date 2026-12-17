@@ -259,6 +259,27 @@ h1 span { display:inline-block; position:relative; color:var(--accent); margin-l
 .guide { position:absolute; bottom:4.5%; left:50%; transform:translateX(-50%); display:flex; gap:9px; align-items:center; white-space:nowrap; font-size:14px; letter-spacing:.06em; color:var(--ink); padding:8px 12px; text-shadow:0 1px 7px var(--bg) }
 .guide .icon { width:20px; height:20px; animation:tap 2s ease infinite }
 .guide:hover { color:var(--accent-deep) }
+.visits {
+  position:absolute; right:6%; bottom:calc(4.5% + 3px);
+  display:flex; align-items:center; gap:6px; padding:7px 12px;
+  color:var(--muted); background:var(--glass); border:1px solid var(--rim);
+  border-radius:24px; font-size:12px; line-height:1.6; white-space:nowrap;
+}
+.visits .icon { width:16px; height:16px }
+.visits b { font:600 13px/1.4 var(--latin); font-variant-numeric:tabular-nums; color:var(--ink) }
+@media (max-aspect-ratio:1/1) {
+  .visits { right:4%; bottom:calc(max(1%,env(safe-area-inset-bottom)) + 3px); padding:5px 10px }
+}
+@media (max-width:680px), (max-height:590px) and (orientation:landscape) {
+  .visits { right:4%; padding:5px 9px; gap:5px }
+  .visits span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+}
+@media (max-width:480px) {
+  .hero .guide { left:4%; transform:none; padding-inline:0 }
+}
+@media (max-height:610px) and (orientation:portrait), (max-height:590px) and (orientation:landscape) {
+  .visits { bottom:max(4px,env(safe-area-inset-bottom)) }
+}
 @keyframes tap { 40% { transform:translateY(-4px) rotate(-9deg) } }
 .plane-link { z-index:1 }
 .flight { display:block; width:100%; overflow:visible; transition:transform .4s }

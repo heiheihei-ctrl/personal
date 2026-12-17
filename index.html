@@ -20,6 +20,7 @@
   <script defer src="src/app.js"></script>
   <script defer src="src/gallery.js"></script>
   <script defer src="src/ambience.js"></script>
+  <script defer src="src/visits.js"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -125,6 +126,10 @@
         </div>
       </div>
       <button class="guide" data-scene="desk"><svg class="icon"><use href="#pointer"/></svg>点击小岛上的光点，开始探索</button>
+      <div class="visits" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#eye"/></svg>
+        <span>累计访问</span><b></b><span>次</span>
+      </div>
     </section>
 
     <section class="cabin" id="desk" inert aria-label="云上工作室">
@@ -165,6 +170,13 @@
       <button class="circle route-back" aria-label="返回上一层" data-back hidden><svg class="icon back"><use href="#arrow"/></svg></button>
       <button class="circle close" aria-label="关闭，回到场景" data-dismiss autofocus><svg class="icon"><use href="#close"/></svg></button>
       <div id="panel"></div>
+    </div>
+  </dialog>
+  <dialog id="brief" aria-labelledby="brief-title">
+    <div class="sheet">
+      <button class="circle close" aria-label="关闭完整介绍，返回作品" data-back autofocus><svg class="icon"><use href="#close"/></svg></button>
+      <h2 id="brief-title"></h2>
+      <article tabindex="0" aria-labelledby="brief-title"></article>
     </div>
   </dialog>
   <dialog id="viewer" aria-label="查看大图">

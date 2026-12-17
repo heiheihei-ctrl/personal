@@ -88,9 +88,23 @@
 .case-category span { padding-inline:5px }
 .case-info .tabs { gap:8% }
 .chapter { min-height:clamp(183px,24vh,239px) }
-.chapter strong { display:block; color:var(--ink); font-size:16px; margin-bottom:2px }
+.implementation,.results { margin:0; color:var(--muted); font-size:15px; line-height:1.75 }
+.implementation { padding-left:1.65em; list-style:decimal-leading-zero }
+.implementation li { padding-left:.35em }
+.implementation li+li { margin-top:.65em }
+.implementation li::marker { font:600 .87em var(--latin); color:var(--accent-deep) }
+.results { display:grid; grid-template-columns:auto 1fr; gap:.75em 1em }
+.results dt { color:var(--ink); font-weight:600 }
+.results dd { margin:0 }
 #panel .chapter p { font-size:15px; line-height:1.85 }
 .chapter .link { margin-top:16px }
+#brief .sheet { --gutter:min(5vw,48px); display:flex; flex-direction:column; width:min(92vw,984px); max-height:90dvh; background:linear-gradient(150deg,var(--soft),var(--bg) 35%) }
+#brief article { padding:1em var(--gutter) 1.8em; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; font-size:clamp(14px,1.1vw,16px); line-height:1.75; color:var(--muted) }
+#brief h2 { padding:clamp(16px,3vh,32px) 64px .65em var(--gutter); border-bottom:1px solid var(--line); color:var(--ink); font-size:clamp(20px,2vw,28px); line-height:1.4; text-wrap:balance }
+#brief h3 { color:var(--accent-deep); margin:.96em 0 .28em; font-size:1.05em }
+#brief ul { margin:0; padding-left:1.25em }
+#brief li+li { margin-top:.25em }
+#brief li::marker { color:var(--accent) }
 .exhibit-media .fold-demo { margin:0; display:grid; align-items:center }
 .exhibit-media .fold-demo .fold-stage { --unit:min(31cqw,calc(50cqh - 55px),144px) }
 @media(max-width:1000px) {
@@ -103,7 +117,7 @@
   .case-info .tabs { font-size:14px; margin:8px 0 14px }
   .case-info .tags { margin:9px 0 0 }
   .case-info .tags span { font-size:12px; padding:2px 6px }
-  #panel .chapter p { font-size:14px; line-height:1.65 }
+  #panel .chapter p,.implementation,.results { font-size:14px; line-height:1.65 }
   .chapter { min-height:198px }
   .media-controls { gap:6px; font-size:13px }
 }
@@ -135,7 +149,7 @@
   .case-info .tabs { margin:7px 0 14px; gap:8%; font-size:14px }
   .case-info .tabs button { padding:7px 0 }
   .chapter { min-height:clamp(186px,24vh,225px) }
-  .chapter strong { font-size:14px; margin:0 }
+  .implementation li+li { margin-top:.45em }
   .media-caption { font-size:12px; line-height:1.35 }
   .media-bar { min-height:35px }
   .exhibit-media .fold-demo label { padding-block:6px }
@@ -143,7 +157,7 @@
 }
 @media(max-height:740px) and (orientation:portrait) {
   .chapter { min-height:160px }
-  #panel .chapter p { font-size:13px; line-height:1.52 }
+  #panel .chapter p,.implementation,.results { font-size:13px; line-height:1.52 }
   #panel .chapter p+p { margin-top:6px }
   .case-info .tabs { margin:4px 0 9px }
   .case-info .tags { margin-top:5px }
@@ -162,7 +176,8 @@
   .case-category { margin-bottom:0; font-size:11px }
   .case-info .tags { margin:4px 0 }
   .case-info .tabs button { padding:3px 0 }
-  #panel .chapter strong { display:inline; font-size:13px; margin-right:5px }
+  .chapter .link { margin-top:6px }
+  .results { gap:.5em }
   .chapter { min-height:0 }
   .case-info { min-height:42% }
   .exhibit-media .fold-demo .fold-head { font-size:12px; line-height:1 }
@@ -190,9 +205,31 @@
   .case-info .tabs button { padding:4px 0 }
   .case-category { font-size:12px; margin:0 0 3px }
   #panel .case-info h2 { font-size:21px }
-  #panel .chapter p { font-size:13px; line-height:1.45 }
-  .chapter strong { font-size:13px; display:inline; margin-right:7px }
+  #panel .chapter p,.implementation,.results { font-size:13px; line-height:1.45 }
+  .chapter .link { margin-top:4px }
+  .implementation li+li { margin-top:.32em }
+  .results { gap:.5em }
   #panel .chapter p+p { margin-top:6px }
   .exhibit-media .fold-demo label { padding-block:3px }
   .exhibit-media .fold-demo .fold-stage { --unit:min(30cqw,calc(50cqh - 38px),144px) }
+}
+@media (orientation:landscape) and (max-height:420px) {
+  .case-detail { grid-template-rows:48px minmax(0,1fr); padding-bottom:8px }
+  .showcase { grid-template-columns:39% minmax(0,1fr); gap:3%; padding-top:7px }
+  .case-info .tags { margin:3px 0 }
+  .case-info .tabs { margin:3px 0 6px }
+  .case-info .tabs button { padding:2px 0 }
+  .case-bar .circle { width:29px; height:29px }
+  .implementation { padding-left:1.45em }
+}
+@media (orientation:landscape) and (max-height:350px) {
+  #panel .chapter p,.implementation,.results { font-size:12px; line-height:1.43 }
+  .case-info { display:grid; grid-template-columns:1fr auto; align-items:center }
+  .case-info h2 { grid-area:1 / 1 }
+  .case-info :is(.tags,.tabs,.chapter) { grid-column:1 / -1 }
+  .case-info .tags span { padding:1px 5px; font-size:11px }
+  .case-info .case-category { grid-area:1 / 2; margin:0; font-size:11px }
+  .implementation { line-height:1.38 }
+  .media-controls { gap:4px; font-size:11px }
+  .media-caption { font-size:11px }
 }
