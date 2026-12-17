@@ -1,66 +1,46 @@
-# YY Studio — Portfolio
+# 钱盈熠的云上工作室
 
-Bilingual (中文 / English) portfolio for **Yingyi Qian (YY)**, a full-stack developer focused on **Shopify storefronts, WordPress / WooCommerce builds, bug fixing and AI agent / MCP integrations**.
+你好，我是钱盈熠，一名全栈开发工程师。这里收录了我的 22 个作品，从 AI 协作画布、跨境电商到小程序和互动实验。
 
-Live focus:
+![云上小岛](docs/desktop.webp)
 
-- Shopify case studies first (Formade, ZiraSpark, ArmorLite, Bluebox Japan, POSE, Carve)
-- WordPress / WooCommerce positioned as a core service
-- 23 real projects across e-commerce, web apps, mini programs and H5
-- Full English version for international clients
+克隆仓库或下载并解压后，双击 `index.html` 即可在近期版本的 Chrome 或 Edge 中浏览。网站用原生 HTML、CSS 和 JavaScript 实现，场景、作品图片、演示视频和简历都在本地，无须安装依赖。
 
-## Stack
+## 两条参观路线
 
-- React 19 + React Router 7
-- Vite 6
-- TailwindCSS (CDN)
-- TypeScript
+- **快速浏览**　点首页「全部作品」即可看到 22 项作品。选中一项，切换「作品介绍」「开发细节」「项目成果」。作品右上角的箭头切换项目，图片旁的箭头切换素材。点图能放大，长图放大后可以上下查看。
+- **自由探索**　点小岛上的房子进入工作室。电脑里有 6 个分类文件夹。相框、书架、奖杯、信封分别打开个人介绍、经历、荣誉和联系方式。轻触照片可以翻面。小岛上的秋千、纸飞机和白猫也可以点。
 
-## Run locally
+![工作室里的可点击物件](docs/studio.webp)
 
-```bash
-npm install
-npm run dev
-```
+点吊灯或顶栏月亮切换昼夜。环境音默认关闭，可点声波开启。点右下角「隐藏标记」可以欣赏房间，物件仍可点击。浏览过的项目和主要物件会打勾，刷新后重新开始标记。
 
-Production build:
+浏览内容时，左箭头、浏览器返回键或 Esc 可以逐层返回。右上角的关闭按钮直接回到场景。项目内可以用键盘左右键切换图片。系统开启减弱动态效果后，进入场景和打开内容时的过渡动画会关闭。
 
-```bash
-npm run build
-npm run preview
-```
+## 作品和资料
 
-## Language switch
+作品相册包含 75 张图片和 2 段贡茶演示视频。在刀版工坊里拖动滑杆，可以看纸盒从平面慢慢折起来。点一下白猫，还能体验「还不知道吃什么」里的随机选餐。
 
-- The site follows the browser language by default.
-- `?lang=en` forces English; `?lang=zh` forces Chinese.
-- The navbar toggle stores the choice in `localStorage['yy-lang']`.
+简历入口先在场景内展示概览。本地浏览时，点击「查看原版 PDF」会在新标签页打开原文件。部署后该按钮可直接下载简历。
 
-For Fiverr clients, share the English URL:
+## 更新内容
 
-```text
-https://your-domain.com/?lang=en
-```
+| 文件 | 内容 |
+| --- | --- |
+| `index.html` | 导航、小岛、小屋、经历与荣誉 |
+| `src/app.js` | 场景、返回逻辑、主题、个人介绍、经历、联系与简历 |
+| `src/projects.js` | 作品标题、类别、角色、技术栈和案例文案 |
+| `src/media.js` 和 `public/work/` | 作品素材清单、替代文字、图片与视频 |
+| `src/gallery.js` | 文件夹、作品索引、详情、图片查看器 |
+| `src/style.css` 和 `src/cabin.css` | 户外场景、室内物件的位置与动效 |
+| `src/content.css` 和 `src/dialog.css` | 作品和人物资料的自适应布局 |
+| `src/fold.*`、`src/food.*`、`src/ambience.js` | 折盒、抽餐与浏览器实时合成的风声和风铃 |
+| `public/images/` | 横竖屏场景、本人头像、白猫和微信二维码 |
+| `public/yingyi-qian-resume.pdf` | 原始简历副本 |
+| `docs/` | 页面预览 |
 
-## Project structure
+在 `src/projects.js` 中为项目设置 `url` 可在「项目成果」旁增加外链。当前保留 TAI 入口，浏览作品内容无需访问外站。添加项目时请同时更新 `src/media.js` 的同名条目，并确认小屏下的作品格数和排版。
 
-```text
-App.tsx                  routes + layout
-i18n.tsx                 UI strings, language provider, date/category helpers
-en.ts                    English case studies
-constants.tsx            project data (Chinese source)
-projectSummaries.ts      Chinese summary / implementation data
-types.ts                 shared types and enums
-pages/                   Home, About, ProjectDetail
-components/              Navbar, Footer, ProjectCard, Carousel, ImageModal
-assets/                  screenshots (heavy PNGs converted to WebP)
-```
+## 静态部署
 
-To add a project, add an entry to `constants.tsx` + `projectSummaries.ts`, then its English version to `en.ts`.
-
-The retail showroom uses [VR Exhibition Gallery Baked by Christy Hsu](https://www.fab.com/listings/3922d2eb-efef-49a9-9017-ee510c6260b5).
-
-## Contact
-
-- Email: 19154916318@163.com
-- WeChat QR code: `assets/wechat-qr.png`
+将 `index.html`、`src/` 和 `public/` 放到静态站点根目录，保留相对路径即可。无需构建。

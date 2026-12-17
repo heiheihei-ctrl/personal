@@ -1,0 +1,123 @@
+:root { --studio:url('../public/images/desk.webp') }
+:root[data-theme=night] { --studio:url('../public/images/cabinNight.webp') }
+.cabin {
+  opacity:0; visibility:hidden; overflow:hidden; background:#94735a;
+  transition:opacity .43s, visibility 0s .5s;
+}
+.inside .cabin { opacity:1; visibility:visible; transition:opacity .45s .29s }
+.cabin::before { content:""; position:absolute; inset:-7%; background:var(--studio) center/cover; filter:blur(18px) }
+.room {
+  position:absolute; left:50%; top:50%; width:clamp(136dvh,100vw,212dvh); height:clamp(47vw,100%,74vw);
+  transform:translate(-50%,-50%) scale(.91); transform-origin:50% 55%;
+  background:var(--studio) center/100% 100%; transition:transform .55s cubic-bezier(.2,.8,.3,1);
+  /* Soft extensions on square tablets and ultrawide monitors. */
+  mask-image:linear-gradient(to right,transparent,black 4%,black 96%,transparent),
+    linear-gradient(to bottom,transparent,black 3%,black 97%,transparent);
+  mask-composite:intersect;
+}
+.inside .room { transform:translate(-50%,-50%) scale(1); transition-duration:.78s }
+.prop { position:absolute; min-width:30px; min-height:30px; border-radius:16px; color:#152d4e }
+.prop:focus-visible,.outside:focus-visible { outline:3px solid #fff; box-shadow:0 0 18px #136eea }
+.prop:hover,.outside:hover { z-index:4 }
+.marker { display:grid; place-items:center; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:30px; height:30px; border-radius:50%; transition:opacity .2s, transform .3s }
+.marker i,.spark {
+  display:block; width:13px; height:13px; border-radius:50%; background:white;
+  box-shadow:0 0 0 5px #1a74df59,0 0 16px 5px #76bdff78;
+  border:2px solid #fff; position:relative; transition:background .25s;
+}
+.marker i::before,.spark::before {
+  content:""; position:absolute; inset:-9px; border:1.5px solid white; border-radius:50%; animation:ripple 2.7s ease-out infinite;
+}
+@keyframes ripple { 0% { transform:scale(.7); opacity:.2 } 20% { opacity:.95 } 92%,100% { transform:scale(1.75); opacity:0 } }
+:is(.prop,.outside):is(:hover,:focus-visible) .marker i { background:#1167fc }
+.visited .marker i { width:18px; height:18px; background:#2479df; box-shadow:0 2px 8px #345a8f80 }
+.visited .marker i::before { animation:none; inset:2px 5px 4px 4px; border-width:0 2px 2px 0; border-radius:0; transform:rotate(44deg) }
+.tip {
+  font:600 14px/1.3 var(--sans); color:#183658; position:absolute; bottom:calc(100% + 8px);
+  border:1px solid #fffd; border-radius:30px; white-space:nowrap;
+  background:#ffffffef; box-shadow:0 4px 20px #152b4929;
+  padding:8px 15px; transition:transform .26s, opacity .26s; pointer-events:auto;
+}
+.tip::after { content:""; width:8px; height:8px; position:absolute; left:calc(50% - 4px); bottom:-4px; background:white; transform:rotate(45deg) }
+.outside:not(.door) .tip,.plane-link .tip,.no-labels .prop .tip { opacity:0; pointer-events:none; transform:translateY(7px) }
+:is(.outside,.prop,.plane-link):is(:hover,:focus-visible) .tip { opacity:1; transform:translateY(-4px); background:white; color:#155fcf }
+.no-labels .prop:not(:hover,:focus-visible) :is(.marker,.spark,.pet) { opacity:0 }
+.inside:not(.no-labels) .prop .marker { animation:reveal .5s .54s backwards }
+@keyframes reveal { from { opacity:0; translate:0 10px } }
+.lamp { left:45%; top:9%; width:10%; height:12% }
+.spark { background:#ffefbc; margin:auto; box-shadow:0 0 18px 7px #ffca62cb; width:9px; height:9px }
+.lamp .spark { transform:translateY(3vh) }
+.flowers { left:29.7%; top:58%; width:5.5%; height:11% }
+.kitty { left:5%; top:50%; width:16%; height:34% }
+.pet { position:absolute; top:54%; left:58%; color:white; font: bold 26px/1 var(--latin); text-shadow:0 2px 8px #b94b2d,0 0 3px #ad5139; transition:.3s }
+.kitty:hover .pet,.kitty:focus-visible .pet { color:#fe5253; transform:scale(1.3) }
+.monitor { display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px; left:36.5%; top:42.4%; width:26.8%; height:24%; border-radius:2px; container-type:size }
+.folder { position:relative; width:29%; aspect-ratio:1.28; border-radius:12%; background:linear-gradient(120deg,#83d6ff,#266bea); box-shadow:0 7px 14px #004a9936; transition:transform .3s; margin-top:3% }
+.folder::before { content:""; border-radius:16% 35% 0 0; width:43%; height:21%; position:absolute; left:0; top:-10%; background:#80d2ff }
+.folder::after { content:""; position:absolute; inset:22% -2% -1%; border-radius:10%; background:linear-gradient(145deg,#97dfff,#408eff 64%,#2368f1); border:1px solid #a9e2ff; box-shadow:0 -1px 5px #1465d430; transform:perspective(200px) rotateX(-12deg); transform-origin:bottom; transition:.28s }
+.folder i { position:absolute; inset:3% 8% 7%; transform:rotate(-9deg); background:white; border-radius:5%; transition:transform .35s; box-shadow:0 2px 5px #153c7047 }
+.folder i+i { transform:rotate(9deg); background:#fff6cf }
+.monitor:is(:hover,:focus-visible) .folder { transform:scale(1.08) translateY(-3%) }
+.monitor:is(:hover,:focus-visible) .folder::after { transform:perspective(180px) rotateX(-34deg) }
+.monitor:is(:hover,:focus-visible) .folder i:first-child { transform:rotate(-15deg) translateY(-22%) }
+.monitor:is(:hover,:focus-visible) .folder i+i { transform:rotate(15deg) translateY(-13%) }
+.monitor-title { font:650 clamp(14px,5cqw,24px)/1 var(--sans); display:flex; align-items:center; gap:.6em; color:#102a49; text-shadow:0 1px 12px white }
+[data-theme=night] .monitor-title { color:white; text-shadow:0 1px 9px #061732 }
+.monitor-title b { background:#fff; color:#1466d3; font-size:.72em }
+.frame { left:21.82%; top:61.6%; width:8%; height:16.3% }
+.frame-photo { width:65%; height:76%; object-fit:cover; position:absolute; top:10%; left:19.6%; transform:skew(6.9deg,-4deg); box-shadow:inset 0 2px 5px #582c07; filter:sepia(.12) }
+[data-theme=night] .frame-photo { filter:sepia(.38) brightness(.74) }
+.frame .marker { top:1% }
+.frame { z-index:1 }
+.trophy { left:68%; top:55%; width:9.6%; height:16% }
+.trophy .marker { top:-2% }
+.shelf { left:82%; top:24%; width:15%; height:34% }
+.letter { left:57%; top:83.3%; width:17.5%; height:8% }
+.letter .marker { top:21%; left:46% }
+.room-tools { display:flex; justify-content:space-between; position:absolute; bottom:max(env(safe-area-inset-bottom),3dvh); left:4%; right:4%; pointer-events:none }
+.small-btn { padding:10px 17px; display:inline-flex; align-items:center; gap:9px; font-size:14px; font-weight:550; background:var(--nav-bg); color:var(--ink); border-radius:40px; box-shadow:0 4px 18px #1828361a; pointer-events:auto; transition:transform .24s }
+.small-btn:hover { transform:translateY(-3px); color:var(--accent-deep) }
+#whisper { position:fixed; z-index:4; width:max-content; max-width:min(280px,89vw); padding:16px 18px; border-radius:18px; font-size:14px; line-height:1.6; text-align:left; background:var(--bg); color:var(--ink); box-shadow:0 8px 42px #1427483d; animation:reveal .25s both }
+#whisper img { display:inline-block; width:45px; border-radius:50%; margin-right:10px; vertical-align:middle }
+#whisper button { margin-top:9px; display:flex; align-items:center; gap:5px; color:var(--accent-deep); font-weight:600 }
+#motes { position:fixed; inset:0; pointer-events:none; z-index:4; overflow:hidden }
+#motes b { position:absolute; color:white; text-shadow:0 0 6px #ffe2a6; font-size:16px }
+@media(max-aspect-ratio: 1/1) {
+  :root { --studio:url('../public/images/pocket.webp') }
+  :root[data-theme=night] { --studio:url('../public/images/pocketNight.webp') }
+  .room { width:100%; height:clamp(125vw,100%,224vw) }
+  .lamp { top:15%; left:40%; width:20%; height:9% }
+  .spark { transform:none }
+  .lamp .spark { transform:none }
+  .monitor { left:27.1%; top:43%; width:45%; height:13.6%; gap:7px }
+  .kitty { left:2%; top:50%; width:21%; height:19% }
+  .frame { left:14.5%; top:69.6%; width:19%; height:12% }
+  .frame-photo { left:23%; top:13%; width:61%; height:69%; transform:skew(9deg,-8deg) }
+  .frame .marker { top:5% }
+  .frame .tip { left:30%; transform:translateX(-66%) }
+  .frame:hover .tip,.frame:focus-visible .tip { transform:translate(-66%,-3px) }
+  .frame .tip::after { left:68% }
+  .shelf { top:23%; left:80%; height:20%; width:18% }
+  .shelf .marker { left:25% }
+  .trophy { top:52.5%; left:75%; width:18%; height:11% }
+  .flowers { left:24%; top:60%; width:12%; height:7% }
+  .letter { left:53%; top:73.5%; width:34%; height:7% }
+}
+@media(max-width:960px),(max-height:610px) {
+  .tip { font-size:12px; padding:6px 10px; bottom:calc(100% + 3px) }
+  .marker { width:25px; height:25px }
+  .marker i { width:10px; height:10px }
+  .small-btn { font-size:13px; padding:8px 12px }
+  .monitor-title b { font-size:11px; padding:4px 5px }
+}
+@media (orientation:landscape) and (max-height:480px) {
+  .monitor { gap:3px }
+  .folder { width:22% }
+  .lamp { top:clamp(13%,61px,21%); height:8% }
+  .lamp .spark { transform:none }
+  .tip { font-size:11px; padding:4px 9px }
+}
+@media (min-aspect-ratio:136/100) and (max-aspect-ratio:212/100),
+       (min-aspect-ratio:45/100) and (max-aspect-ratio:4/5) {
+  .room { mask-image:none }
+}

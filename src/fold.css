@@ -1,0 +1,100 @@
+.fold-demo {
+  container-type: inline-size;
+  margin-top: 24px;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 52% 25%, #f5faf1, #dfefe7);
+  color: #214e40;
+  color-scheme: light;
+}
+.fold-demo label { display: block; padding: 16px 6cqw 10px }
+.fold-demo .fold-head, .fold-demo .fold-control { display: flex; justify-content: space-between; align-items: center; gap: 12px }
+.fold-demo .fold-head { font-size: 15px; font-weight: 600 }
+.fold-demo .fold-value { font-size: 14px; font-variant-numeric: tabular-nums }
+.fold-demo .fold-control { font-size: 13px; white-space: nowrap }
+.fold-demo input { flex: 1; min-width: 0; height: 40px; margin: 0; accent-color: #25664d; cursor: ew-resize }
+.fold-demo input:focus-visible { outline: 2px solid #25664d; outline-offset: 2px; border-radius: 6px }
+
+.fold-demo .fold-stage {
+  --unit: min(32cqw, 144px);
+  /* 侧面与底面先合拢，最后盖上顶盖。 */
+  --angle: min(90deg, var(--fold) * 110deg);
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: calc(var(--unit) * 1.94);
+  user-select: none;
+}
+.fold-demo .fold-stage::before {
+  content: "";
+  position: absolute;
+  bottom: 4%;
+  width: calc(var(--unit) * 1.8);
+  height: 23%;
+  background: radial-gradient(closest-side, #0e463749, transparent);
+  opacity: var(--fold);
+}
+.fold-demo .fold-net {
+  width: var(--unit);
+  height: var(--unit);
+  position: relative;
+  transform-style: preserve-3d;
+  /* 缩放与转动视角，保持展开的四格刀版和折好的纸盒都在画面中心。 */
+  transform: scale(calc(.56 + .44 * var(--fold) * var(--fold)))
+    rotateX(calc(-23deg * var(--fold))) rotateY(calc(31deg * var(--fold)))
+    translateX(calc(50% * (var(--fold) - 1))) translateZ(calc(var(--unit) * .5 * var(--fold)));
+}
+.fold-demo .fold-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #235844;
+  box-shadow: inset 0 0 0 .7px #e8e6ce66;
+}
+.fold-demo .fold-left {
+  right: 100%; background: #153f34;
+  transform-origin: right; transform: rotateY(calc(-1 * var(--angle)));
+}
+.fold-demo .fold-right, .fold-demo .fold-back {
+  left: 100%; transform-origin: left; transform: rotateY(var(--angle));
+}
+.fold-demo .fold-right { transform-style: preserve-3d; background: #1c493a }
+.fold-demo .fold-top {
+  bottom: 100%; background: #397961;
+  transform-origin: bottom; transform: rotateX(calc(90deg * var(--fold) * var(--fold)));
+}
+.fold-demo .fold-bottom {
+  top: 100%; background: #194635;
+  transform-origin: top; transform: rotateX(calc(-1 * var(--angle)));
+}
+.fold-demo .fold-front {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(120deg, #2e6b51, #164332);
+  color: #f8efcc;
+  font: 700 calc(var(--unit) * .19)/1 Georgia, serif;
+}
+.fold-demo .fold-front span {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  width: 76%;
+  height: 76%;
+  border-radius: 50%;
+  border: 1px solid #f8efccba;
+  outline: 1px solid #f8efcc52;
+  outline-offset: .16em;
+}
+.fold-demo .fold-front span::after {
+  content: "CROSS BOX";
+  font: 500 .25em/2 Arial, sans-serif;
+  letter-spacing: .24em;
+}
+.fold-demo .fold-front::after {
+  content: "";
+  position: absolute;
+  top: 70%;
+  width: .22em;
+  height: .22em;
+  border-radius: 50%;
+  background: #f98562;
+}

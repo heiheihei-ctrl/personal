@@ -1,0 +1,177 @@
+dialog {
+  margin:auto; padding:0; border:0; background:none; color:var(--ink); overflow:visible;
+  max-width:none; max-height:none; width:fit-content; font-size:16px;
+}
+dialog::backdrop { background:#10203e52; backdrop-filter:blur(9px); animation:shade .27s }
+@keyframes shade { from { opacity:0 } }
+.sheet {
+  width:min(90vw,820px); max-height:92dvh; position:relative; background:var(--bg);
+  border-radius:28px; box-shadow:0 22px 98px #0b244541; overflow:hidden; isolation:isolate;
+}
+.sheet>.route-back { position:absolute; z-index:4; right:64px; top:16px }
+.sheet:has(.route-back:not([hidden])) .work-head { padding-right:100px }
+@media(max-width:680px),(max-height:650px) {
+  .sheet>.route-back { width:34px; height:34px; right:51px; top:10px }
+  .sheet:has(.route-back:not([hidden])) .work-head { padding-right:80px }
+}
+.sheet>.close { top:16px; right:16px; position:absolute; z-index:3 }
+dialog .circle { background:var(--soft); flex:none }
+dialog .circle:hover { background:var(--chip); color:var(--accent-deep) }
+#panel { overflow:auto; max-height:92dvh; overscroll-behavior:contain; scrollbar-width:thin }
+#panel h2 { font-size:clamp(30px,2.8vw,42px); font-weight:750; line-height:1.3; letter-spacing:-.035em }
+#panel h3 { font-size:clamp(17px,1.25vw,22px); font-weight:650; margin-bottom:12px; line-height:1.55 }
+#panel p, #panel dl { color:var(--muted); line-height:1.9; text-wrap:pretty }
+#panel p+p { margin-top:12px }
+#panel .eyebrow { color:var(--accent); font:650 13px/1.5 var(--latin); text-transform:uppercase; letter-spacing:.16em; margin-bottom:10px }
+.link, .return { display:inline-flex; align-items:center; gap:7px; color:var(--accent-deep); font:600 15px/1.4 var(--sans); padding:6px 0 }
+.link:hover, .return:hover { text-decoration:underline; text-underline-offset:4px }
+.tags { display:flex; flex-wrap:wrap; gap:6px; margin:17px 0 }
+.tags span { font:550 13px/1.5 var(--latin),var(--sans); background:var(--soft); color:var(--muted); padding:4px 11px; border-radius:20px }
+.tabs { display:flex; gap:clamp(18px,2.5vw,42px); box-shadow:inset 0 -1px var(--line); margin:18px 0 24px; font-size:15px }
+.tabs button { color:var(--muted); padding:10px 0; border-bottom:2px solid transparent; white-space:nowrap }
+.tabs button:hover,.tabs button[aria-pressed=true] { color:var(--accent-deep) }
+.tabs button[aria-pressed=true] { border-color:currentColor; font-weight:650 }
+.note, .entry, .chapter { animation:reveal .32s both }
+.portrait-page {
+  display:grid; grid-template-columns:32% 1fr; align-items:center; gap:7%;
+  padding:clamp(42px,6vh,70px) 6.5%; background:linear-gradient(76deg,var(--soft) 30%,transparent 30.15%);
+}
+#surface[data-panel=about] .sheet { width:min(91vw,950px) }
+.polaroid { position:relative; aspect-ratio:.775 }
+.photo {
+  position:absolute; inset:0; pointer-events:none;
+  transform-style:preserve-3d; transform:perspective(980px) rotateZ(-6deg);
+  transition:transform .7s cubic-bezier(.23,.72,.24,1);
+}
+.polaroid:hover .photo { transform:perspective(980px) rotateZ(-3deg) translateY(-5px) }
+.polaroid.flip .photo { transform:perspective(980px) rotateY(180deg) rotateZ(7deg) }
+.photo span { backface-visibility:hidden; position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:6% 5% 3%; background:#fff; color:#0d3261; box-shadow:0 12px 28px #18365426,0 0 0 1px #001a3811 }
+.photo span:nth-child(2) { transform:rotateY(180deg) }
+.photo span::before { content:""; position:absolute; width:40%; height:9%; top:-4%; background:#f7d685bd; transform:rotate(-3deg) }
+.polaroid img { width:100%; height:84%; object-fit:cover; object-position:center 26% }
+.polaroid em { font:600 clamp(15px,1.7vw,24px)/1.8 "Segoe Print","Comic Sans MS",cursive }
+.portrait-note h2 small { display:inline-block; color:var(--accent-deep); background:var(--chip); font:650 14px/1 var(--latin); padding:6px 11px; border-radius:16px; vertical-align:middle; letter-spacing:.04em }
+.job { font-size:15px; margin-top:6px }
+.job span::before { content:' · ' }
+.note { min-height:266px }
+.note .link { margin-top:16px }
+.note dl { display:grid; margin:0; font-size:15px }
+.note dt { color:var(--ink); font-weight:600 }
+.note dd { margin:0 0 6px; font-family:var(--latin) }
+.journal,.honors,.resume,.postcard { padding:clamp(40px,6vh,74px) clamp(36px,5vw,78px) }
+#surface[data-panel=experience] .sheet { width:min(90vw,740px) }
+.journal { background:linear-gradient(to right, var(--soft),var(--bg) 5%), var(--bg); border-left:8px solid #4987dc }
+.journal .tabs { justify-content:space-between; gap:0; margin-top:25px; font:650 18px var(--latin),var(--sans) }
+.journal .tabs button { min-width:16%; border-bottom-width:3px }
+.entry { min-height:260px }
+.entry h3 { margin:8px 0 4px }
+#panel .entry .period { font:600 16px var(--latin),var(--sans); color:var(--accent-deep) }
+.entry strong { font-size:15px; font-weight:550 }
+.entry strong+p { margin-top:14px }
+.related { display:flex; align-items:center; flex-wrap:wrap; gap:8px 26px; margin-top:26px }
+.honors { background:radial-gradient(ellipse at 0 0,#ffdd802f,transparent 80%) }
+.honors ul { list-style:none; margin:20px 0; padding:0 }
+.honors li { position:relative; padding:12px 0 12px 27px; border-bottom:1px solid var(--line); font-size:15px }
+.honors li::before { content:"✦"; position:absolute; color:#eaad29; left:0 }
+.honors li:first-child { font-weight:650 }
+#surface[data-panel=resume] .sheet { width:min(90vw,680px) }
+.paper { display:flex; gap:18px; margin:25px auto 20px; align-items:center }
+.paper img { border-radius:50%; width:72px; height:72px; object-fit:cover; object-position:center 20% }
+.paper p { font-size:14px }
+#panel .paper h3 { margin:0; font-size:21px }
+.resume .primary { margin-top:24px }
+.postcard { display:grid; grid-template-columns:1fr 36%; gap:5%; align-items:center; position:relative; background:linear-gradient(135deg,var(--bg),var(--soft)) }
+.postcard::before { content:''; position:absolute; inset:0 0 auto; height:7px; background:repeating-linear-gradient(-50deg,#538ce3 0 13px, transparent 13px 23px,#ff8971 23px 36px,transparent 36px 46px) }
+.postcard figure { margin:0; padding-left:18%; border-left:1px dashed #92a9bc; text-align:center }
+.postcard figure img { margin:auto; padding:7px; background:white; box-shadow:0 5px 17px var(--shadow); transform:rotate(3deg) }
+.postcard figcaption { margin-top:16px; font-size:14px; color:var(--muted) }
+.postcard h2+p { margin-top:15px }
+.email { position:relative; display:flex; align-items:center; gap:8px; font:650 clamp(16px,1.5vw,20px) var(--latin); margin:20px 0 30px }
+.email .circle { font-size:15px; width:36px; height:36px; background:var(--chip) }
+#copied { position:absolute; top:100%; left:0; color:var(--accent-deep); font-size:13px }
+.postcard .btn { height:48px }
+#viewer { width:100vw; height:100dvh; color:white; overflow:hidden; background:#020a16e8 }
+#viewer[open] { display:grid; grid-template-rows:65px minmax(0,1fr) auto; place-items:center }
+.viewer-tools { display:flex; gap:12px; align-items:center }
+.viewer-tools .circle { background:#45608e73 }
+.viewer-tools .circle:hover { color:white; background:#5175af }
+.viewer-tools .circle:disabled { opacity:.4; cursor:default }
+.viewer-tools .fit,.viewer-caption { font-size:14px }
+.viewer-tools .close { position:absolute; right:14px; top:10px }
+.viewer-caption { padding:10px 5%; text-align:center; color:#eaf6ff }
+.lightbox { width:98%; height:100%; overflow:auto; overscroll-behavior:contain; display:flex }
+.lightbox img { flex:none; max-width:none; align-self:center; margin:auto; cursor:zoom-in }
+@media(max-width:890px),(max-height:700px) {
+  .sheet { font-size:15px }
+  .note { min-height:240px }
+  .tabs { font-size:14px; margin:14px 0 18px }
+  #panel p,#panel dl { line-height:1.72 }
+  .entry { min-height:218px }
+  .journal,.honors,.resume,.postcard { padding:38px }
+  .honors li { padding-block:9px }
+  .portrait-page { padding:42px 5% 29px; gap:6%; grid-template-columns:28% 1fr }
+}
+@media(max-width:680px) and (orientation:portrait) {
+  .sheet,#surface[data-panel] .sheet { width:94vw; border-radius:22px }
+  .sheet>.close { right:10px; top:10px; width:36px; height:36px }
+  .portrait-page { display:block; padding:36px 6% 28px; background:linear-gradient(174deg,var(--soft) 130px,transparent 131px) }
+  .polaroid { width:min(29%,17dvh); position:absolute; top:32px; left:8% }
+  .polaroid em { font-size:12px; line-height:1.65 }
+  .portrait-note { padding-top:8px }
+  .portrait-note>:is(.eyebrow,h2,.job) { margin-left:42% }
+  .portrait-note .job { font-size:13px; text-wrap:balance }
+  .job span { display:block }
+  .job span::before { content:none }
+  .portrait-note .tabs { margin-top:clamp(36px,7dvh,70px) }
+  .note { min-height:236px }
+  .journal,.honors,.resume,.postcard { padding:34px 6% 25px }
+  #panel h2 { font-size:26px }
+  #panel .eyebrow { font-size:11px; margin-bottom:7px }
+  .link { font-size:14px }
+  .entry { min-height:234px }
+  .related { gap:6px 15px; margin-top:19px }
+  .postcard { display:flex; flex-direction:column; text-align:center; gap:24px }
+  .postcard figure { padding:0; border:0 }
+  .postcard figure img { width:min(40vw,21vh) }
+  .postcard figcaption { margin-top:9px }
+  .email { margin:8px 0 20px; justify-content:center }
+  .postcard .btn { height:42px }
+  .honors li { font-size:14px; padding-block:8px; padding-left:19px }
+  .paper { margin:15px 0 }
+  .paper img { width:60px; height:60px }
+  .tags span { font-size:12px; padding:4px 9px }
+  .resume .primary { margin-top:15px }
+}
+@media (max-height:570px) and (orientation:landscape) {
+  #panel .eyebrow { display:none }
+  #panel h2 { font-size:24px }
+  .sheet>.close { right:9px; top:9px; width:35px; height:35px }
+  .sheet { font-size:13px }
+  .tabs,.journal .tabs { margin:5px 0 10px; font-size:14px }
+  .tabs button { padding:5px 0 }
+  .portrait-page,.journal,.honors,.resume,.postcard { padding:12px 40px 12px 24px }
+  .polaroid { width:80%; justify-self:center }
+  .note,.entry { min-height:0 }
+  #panel .job,#panel p,#panel dl,.honors li { font-size:13px; line-height:1.5 }
+  #panel h3 { font-size:16px; margin-bottom:5px }
+  .related,.note .link,.postcard h2+p { margin-top:6px }
+  .honors li { padding-block:4px }
+  .honors ul,.paper,.tags,.email { margin:8px 0 }
+  .email { margin-bottom:20px }
+  .paper img { width:42px; height:42px }
+  .resume .primary,.postcard .primary { margin:6px 0 0; min-height:0; height:35px }
+  .postcard figure img { width:150px }
+  .link { font-size:13px; padding:3px 0 }
+}
+@media (max-height:630px) and (orientation:portrait) {
+  #panel p,#panel dl { font-size:13px; line-height:1.65 }
+  #panel h3 { font-size:16px; margin-bottom:6px }
+  #panel h2 { font-size:22px }
+  .portrait-page, .resume,.honors,.postcard { padding-block:27px 18px }
+  .note { min-height:0 }
+  .portrait-note .tabs { margin:26px 0 12px }
+  .honors li { padding-block:6px; font-size:13px }
+  .tabs button { padding:7px 0 }
+  .paper { margin:12px 0 }
+  .related { margin-top:13px }
+}

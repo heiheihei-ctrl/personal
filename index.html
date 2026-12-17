@@ -1,18 +1,214 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YY Studio — Shopify / WordPress 全栈开发</title>
-    <meta name="description" content="钱盈熠（YY）— 全栈开发工程师，专注 Shopify 独立站、WordPress / WooCommerce 建站、Bug 修复与 AI Agent 工作流。">
-    <meta property="og:title" content="YY Studio — Shopify & WordPress Developer">
-    <meta property="og:description" content="Full-stack developer focused on Shopify storefronts, WordPress / WooCommerce builds, bug fixes and AI agent workflows.">
-    <meta property="og:type" content="website">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/index.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e1f2ff">
+  <meta name="description" content="钱盈熠的个人作品集。全栈开发工程师，关注 AI 画布、交互体验与跨端开发，作品包括 TAI、Carve、航小鹭和刀版工坊。">
+  <title>钱盈熠 · Yingyi Qian — 全栈开发工程师</title>
+  <link rel="icon" href="public/plane.svg" type="image/svg+xml">
+  <script>
+    try {
+      if (localStorage.getItem('yingyi-theme') === 'night') document.documentElement.dataset.theme = 'night'
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="src/style.css">
+  <script defer src="src/projects.js"></script>
+  <script defer src="src/fold.js"></script>
+  <script defer src="src/media.js"></script>
+  <script defer src="src/food.js"></script>
+  <script defer src="src/app.js"></script>
+  <script defer src="src/gallery.js"></script>
+  <script defer src="src/ambience.js"></script>
 </head>
 <body>
-    <div id="root"></div>
-<script type="module" src="/index.tsx"></script>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 13A9.2 9.2 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/><path d="M18 3v5m-2.5-2.5h5"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12.5" height="12.5" rx="2.5"/><path d="M15.5 5v-.5a2 2 0 0 0-2-2h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2H5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="house" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12 12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></symbol>
+    <symbol id="eye-off" viewBox="0 0 24 24"><path d="M2 2l20 20M9 5q8-2 13 7l-3 4M6 6l-4 6q6 10 15 6M10 10a3 3 0 0 0 4 4"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm-2 2 10 7 10-7"/></symbol>
+    <symbol id="medal" viewBox="0 0 24 24"><path d="M8 14 5 22l5-2 2 2 2-2 5 2-3-8M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0M10 9l1.5 1.5L14 8"/></symbol>
+    <symbol id="leaf" viewBox="0 0 24 24"><path d="M4 20Q9 11 16 9M6 17C0 4 15 7 21 3c1 13-6 18-15 14"/></symbol>
+    <symbol id="pointer" viewBox="0 0 24 24"><path d="M8 11V4a2 2 0 1 1 4 0v6l6 1a3 3 0 0 1 2 3.3l-1 5A3 3 0 0 1 16 22h-5q-2 0-3-1.5l-5-6a2 2 0 0 1 3-2.6L8 14v-3"/></symbol>
+    <symbol id="compass" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M17 7l-3 7-7 3 3-7Z"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 1-5 5 1 7-6-3.5-6 3.5 1-7-5-5 7-1z"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+  </svg>
+  <a class="skip" data-open="work" href="#work">直达作品集</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" data-scene="island" aria-label="钱盈熠的主页">
+        <img src="public/plane.svg" alt="" width="38" height="36"><span>Yingyi<b>.</b></span>
+      </a>
+      <nav id="navigation" aria-label="主导航">
+        <a href="#home" data-scene="island" aria-current="location">小岛</a>
+        <a href="#work" data-open="work">作品集</a>
+        <a href="#about" data-open="about">关于我</a>
+        <a href="#experience" data-open="experience">经历</a>
+        <a href="#resume" data-open="resume">简历</a>
+      </nav>
+      <div class="utility">
+        <button class="circle sound" id="sound-toggle" type="button" aria-label="开启环境音" title="开启环境音" aria-pressed="false">
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button class="circle theme" type="button" aria-label="切换到星夜" title="切换到星夜">
+          <svg class="icon"><use href="#moon"/></svg>
+        </button>
+        <a class="nav-contact" href="#contact" data-open="contact">联系我 <svg class="icon"><use href="#up-right"/></svg></a>
+        <button class="circle menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="打开导航">
+          <svg class="icon"><use href="#menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hello">
+      <div class="sky">
+        <div class="island">
+          <div class="cloud-edge"></div>
+          <button class="outside door" aria-label="进入云上工作室" data-scene="desk">
+            <span class="marker"><i></i><span class="tip">进入小屋</span></span>
+          </button>
+          <button class="outside swing" data-open="experience" aria-label="秋千 · 我的经历">
+            <span class="marker"><i></i><span class="tip">我的经历</span></span>
+          </button>
+          <button class="outside cat" data-cat aria-label="摸摸小猫">
+            <span class="marker"><i></i><span class="tip">摸摸小猫</span></span>
+          </button>
+        </div>
+      </div>
+      <button class="plane-link" aria-label="纸飞机 · 联系我" data-open="contact">
+        <svg class="flight" viewBox="0 0 304 152" fill="none" aria-hidden="true">
+        <path class="trail" d="M2 150C50 126 142 132 146 79C149 37 91 51 105 89C118 126 202 99 249 41" stroke-width="2.2" stroke-dasharray="6 8" stroke-linecap="round"/>
+        <g class="glider">
+          <path d="M220 17 297 6 264 62 249 35Z" fill="#fdfefe"/>
+          <path d="m245 30 52-24-45 32-2 14Z" fill="#9abef0"/>
+          <path d="m250 52 2-14 6 10Z" fill="#638cc6"/>
+          <path d="M252 38 297 6 264 62Z" fill="#eef6ff"/>
+        </g>
+      </svg>
+        <span class="tip">给我写信</span>
+      </button>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="hand" aria-label="Hello, World!" lang="en">
+            <svg viewBox="0 0 234 63" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <path d="M17 10C12 20 5 36 4 49m34-42C30 21 23 38 22 49c0 2 2 2 5 0M3 34c10-5 24-8 34-9M37 40c12-3 18-12 11-13-6-1-18 20-8 21 10 2 24-18 29-31 5-13-4-8-10 7-10 26-3 35 15 5 10-17 6-27-1-11-8 19-15 45 10 17m6-8c-11-1-16 25-5 19 8-4 10-19 5-17-4 3 0 12 11 3m0 11-6 10"/>
+              <path d="M126 11c-5 12-14 44-7 39 7-5 16-23 21-31-2 13-6 36 0 30 8-8 19-32 24-39m2 19c-8 0-13 23-5 18 7-4 9-20 5-18-4 3 1 10 11 3m3-4-7 19c4-8 12-21 15-18 2 1 0 5 5 5 5-1 15-23 12-24-4-1-22 42-11 37 4-2 8-6 10-10m10-6c-5-8-19 25-8 15 6-5 16-27 18-34-5 10-19 48-5 32M234 15l-10 20m-2 9-1 1"/>
+            </svg>
+          </div>
+          <h1 id="hello">我是<span>钱盈熠<svg class="rays" viewBox="0 0 50 46" fill="none" aria-hidden="true"><path d="M7 20 13 4M20 27 38 13M26 40 45 39" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></span></h1>
+          <p class="role">全栈开发工程师 <i></i> <span lang="en">INFJ</span></p>
+          <p class="intro">喜欢观察人们使用产品时的小细节，<br>也喜欢用代码，让复杂的事变得简单。</p>
+
+          <div class="hero-actions">
+            <button class="btn primary" data-scene="desk">进入小屋 <svg class="icon"><use href="#arrow"/></svg></button>
+            <button class="btn glass" data-open="work" data-all>全部作品 <span class="work-count"></span></button>
+          </div>
+        </div>
+      </div>
+      <button class="guide" data-scene="desk"><svg class="icon"><use href="#pointer"/></svg>点击小岛上的光点，开始探索</button>
+    </section>
+
+    <section class="cabin" id="desk" inert aria-label="云上工作室">
+      <div class="room">
+        <button class="prop lamp" data-light aria-label="吊灯 · 切换晴天和星夜"><span class="spark"></span></button>
+        <button class="prop kitty" data-cat aria-label="摸摸小猫"><span class="pet">♡</span></button>
+        <button class="prop monitor" data-open="work" aria-label="电脑 · 全部作品">
+          <span class="folder" aria-hidden="true"><i></i><i></i></span>
+          <span class="monitor-title">作品集 <b class="work-count"></b></span>
+        </button>
+        <button class="prop frame" data-open="about" aria-label="相框 · 关于我">
+          <img class="frame-photo" src="public/images/yingyi.webp" alt="钱盈熠">
+          <span class="marker"><i></i><span class="tip">关于我</span></span>
+        </button>
+        <button class="prop trophy" data-open="award" aria-label="奖杯 · 荣誉证书">
+          <span class="marker"><i></i><span class="tip">荣誉证书</span></span>
+        </button>
+        <button class="prop shelf" data-open="experience" aria-label="书架 · 成长经历">
+          <span class="marker"><i></i><span class="tip">成长经历</span></span>
+        </button>
+        <button class="prop letter" data-open="contact" aria-label="信封 · 联系我">
+          <span class="marker"><i></i><span class="tip">联系我</span></span>
+        </button>
+        <button class="prop flowers" aria-label="收下一朵雏菊"><span class="spark"></span></button>
+      </div>
+      <div class="room-tools">
+        <button class="small-btn" data-scene="island"><svg class="icon back"><use href="#arrow"/></svg>回到小岛</button>
+        <button id="hints" class="small-btn" aria-pressed="true"><svg class="icon"><use href="#eye"/></svg>隐藏标记</button>
+      </div>
+    </section>
+    <div id="whisper" hidden></div>
+    <div id="motes" aria-hidden="true"></div>
+    <div class="sr-only" id="location" role="status"></div>
+  </main>
+
+  <dialog id="surface" aria-labelledby="panel-title">
+    <div class="sheet">
+      <button class="circle route-back" aria-label="返回上一层" data-back hidden><svg class="icon back"><use href="#arrow"/></svg></button>
+      <button class="circle close" aria-label="关闭，回到场景" data-dismiss autofocus><svg class="icon"><use href="#close"/></svg></button>
+      <div id="panel"></div>
+    </div>
+  </dialog>
+  <dialog id="viewer" aria-label="查看大图">
+    <div class="viewer-tools">
+      <button class="circle" data-zoom="-1" aria-label="缩小"><svg class="icon"><use href="#minus"/></svg></button>
+      <button class="fit" data-fit>适应屏幕</button>
+      <button class="circle" data-zoom="1" aria-label="放大"><svg class="icon"><use href="#plus"/></svg></button>
+      <button class="circle close" aria-label="关闭大图" data-back autofocus><svg class="icon"><use href="#close"/></svg></button>
+    </div>
+    <div class="lightbox"><img alt=""></div>
+    <div class="viewer-caption"></div>
+  </dialog>
+
+  <template id="career">
+        <article>
+          <p class="period">2026.06 — 至今</p>
+          <h3>天宫子午（深圳）科技有限公司</h3>
+          <strong>全栈开发工程师</strong>
+          <p>负责 TAI 官网与核心画布编辑器的迭代和部署，参与 AI Agent 工作流设计，优化多节点场景的交互与渲染，跟进日志监控与线上问题。</p>
+        </article>
+        <article>
+          <p class="period">2025.06 — 2026.06</p>
+          <h3>杭州一颗糯米网络科技有限公司</h3>
+          <strong>全栈开发工程师</strong>
+          <p>主导 Shopify、WordPress 和自建站项目的全栈开发，独立完成技术选型、系统搭建与业务开发，跟进联调、测试和上线。</p>
+        </article>
+        <article>
+          <p class="period">2023.06 — 2025.05</p>
+          <h3>深圳市三合软件有限公司</h3>
+          <strong>前端开发工程师</strong>
+          <p>参与需求评审和系统设计，负责核心项目的前端开发与部分后端接口，和测试同事一起验证业务逻辑、跟进问题修复。</p>
+        </article>
+
+  </template>
+  <template id="awards">
+          <ul>
+            <li>第六届「传智杯」全国大学生 Web 前端微信小程序开发挑战赛 · 全国一等奖</li>
+            <li>第五届「传智杯」全国大学生 Web 前端创意挑战赛 · 全国优秀奖</li>
+            <li>湖南省职业院校技能大赛「移动应用开发」三等奖</li>
+            <li>湖南省第一届职业技能大赛「网站设计与开发」第四名</li>
+            <li>2021–2022 学年国家奖学金</li>
+            <li>计算机程序设计员三级、网络与信息安全管理员三级</li>
+          </ul>
+
+  </template>
 </body>
 </html>
