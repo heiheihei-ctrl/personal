@@ -153,8 +153,8 @@ function tabs(labels, selected) {
 function tagLine(words) {
   return `<div class="tags">${words.map(name => `<span>${name}</span>`).join('')}</div>`
 }
-const projectLink = (id,label) =>
-  `<button class="link" data-project="${id}">${label} ${icon('arrow')}</button>`
+const projectLink = (id,label,chapter = 0) =>
+  `<button class="link" data-project="${id}" data-chapter="${chapter}">${label} ${icon('arrow')}</button>`
 const opener = (name,label) => `<button class="link" data-open="${name}">${label} ${icon('up-right')}</button>`
 function drawAbout({tab, flipped}) {
   // A saved history entry may still point to the former third tab.
@@ -165,10 +165,10 @@ function drawAbout({tab, flipped}) {
       <dt>后端与服务</dt><dd>Node.js · Express · Spring Boot · Laravel</dd>
       <dt>电商与工具</dt><dd>Shopify · GraphQL · Git · Codex</dd></dl>
       ${projectLink('tai','查看 TAI 协作画布')}`,
-    `<h3>3D 可视化与 AI 应用</h3>
-      <p>近期学习方向包括 Three.js 三维交互、Astro 与 Next.js 网站开发，以及 AI Agent 工作流设计。</p>
-      <p>刀版工坊将二维刀版与三维盒体放在同一界面，通过折叠进度演示纸盒从展开到成型的过程。</p>
-      ${projectLink('packaging-workshop','体验刀版工坊')}`
+    `<h3>AI 工作流与三维交互</h3>
+      <p>近期重点学习 AI Agent 的任务编排，同时探索 Three.js 三维交互和 Astro、Next.js 网站开发。</p>
+      <p>以建筑设计为例，将手绘草图和提示词接入图像生成模型，再用生成的效果图作为参考，分别细化入口和连廊的设计。</p>
+      ${projectLink('tai','查看 TAI 在赛事中的应用',2)}`
   ]
   panel.innerHTML = `<div class="portrait-page">
     <button class="polaroid ${flipped?'flip':''}" data-flip aria-label="翻转照片" aria-pressed="${!!flipped}" title="翻转照片">
@@ -276,7 +276,7 @@ document.addEventListener('click', event => {
   if (d.open) return enter(d.open, d.all != null ? {all:true} : {})
   if (d.dismiss != null) return closeSurface()
   if (d.back != null) return back()
-  if (d.project) return showProject(d.project)
+  if (d.project) return showProject(d.project, Number(d.chapter || 0))
   if (d.tab != null) {
     remember({tab:Number(d.tab)})
     if (current().name === 'case') return setChapter()

@@ -39,7 +39,7 @@ const projects = [
     ],
     problem: "AI 创作步骤分散，团队协作难衔接",
     responsibility: "自 6 月起独立开发，持续迭代",
-    outcome: "实现节点创作流程与企业多人协同",
+    outcome: "作为 2026 金砖国家职业技能大赛「好房子」数字建造设计赛项的 AI 图像生成平台，支持上百人同时在线生成图片。",
     url: "https://tgtai.com/"
   },
   {

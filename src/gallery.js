@@ -10,10 +10,10 @@ const demos = {
 function assets(id) {
   return demos[id] ? [demos[id], ...workMedia[id]] : workMedia[id]
 }
-function showProject(id) {
+function showProject(id, tab = 0) {
   const parent = current()
   if (parent?.name === 'work') remember({selected:id})
-  enter('case', {id, category:parent?.category, media:0})
+  enter('case', {id, category:parent?.category, media:0, tab})
 }
 function activeProject() {
   return projects.find(item => item.id === current().id)
