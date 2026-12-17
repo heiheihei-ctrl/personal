@@ -336,6 +336,11 @@ h1 span { display:inline-block; position:relative; color:var(--accent); margin-l
   .hero-actions { gap:8px }
   .hero-actions .btn { padding-inline:12px; min-width:108px; gap:6px; height:38px }
 }
+@media (orientation:landscape) and (max-width:740px) {
+  .hero-actions { gap:8px }
+  .hero-actions .btn { min-width:108px; padding-inline:12px; gap:6px }
+  .hero .intro { font-size:13px }
+}
 @media (orientation:landscape) and (max-height:365px) {
   .hand,.guide { display:none }
 }

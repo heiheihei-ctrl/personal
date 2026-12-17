@@ -156,17 +156,61 @@ function tagLine(words) {
 const projectLink = (id,label,chapter = 0) =>
   `<button class="link" data-project="${id}" data-chapter="${chapter}">${label} ${icon('arrow')}</button>`
 const opener = (name,label) => `<button class="link" data-open="${name}">${label} ${icon('up-right')}</button>`
-function drawAbout({tab, flipped}) {
+const specialties = [
+  {
+    name:'AI 应用', tools:['AI Agent','多模型接入','提示词编排'],
+    detail:'将 Seedream、Nano Banana 等图像模型接入节点画布。设计师可以复用草图和提示词，生成多套方案并逐步细化。',
+    examples:[['tai','TAI 创作工作流'],['tai','赛事应用',2]]
+  },
+  {
+    name:'前端交互', tools:['React','Vue 2/3','TypeScript','Canvas'],
+    detail:'用 Canvas 实现节点拖拽、连线与多选，用 WebSocket 同步协作光标。结合 GSAP 和 Lottie 实现轻量交互动效。',
+    examples:[['tai','TAI 协作画布'],['gongcha','贡茶点单动效']]
+  },
+  {
+    name:'后端服务', tools:['Node.js','NestJS','Spring Boot','Laravel'],
+    detail:'独立完成数据库设计、接口开发与部署。用 Java 和 Vue 开发考试系统，用 PHP 和 Laravel 实现项目进度管理和收益统计。',
+    examples:[['yxt','易学通考试系统'],['project-management','项目管理系统']]
+  },
+  {
+    name:'跨端开发', tools:['UniApp','Go','Vite','Tailwind CSS'],
+    detail:'通过 JWT 和自定义注解控制课件访问权限。用 Go 对接智能门锁，将小程序订单与仓位关联，实现滑动开仓。',
+    examples:[['hx-deer','航小鹭权限管理'],['cjh','超级盒智能开仓']]
+  },
+  {
+    name:'跨境电商', tools:['Shopify','GraphQL','Liquid','WordPress'],
+    detail:'使用 Liquid 定制品牌店铺。通过 Node.js 和 Express 对接 Shopify API，串联商品展示、库存查询和订单创建。',
+    examples:[['carve-site','Carve 独立站'],['posefootwear-site','POSE 主题定制']]
+  },
+  {
+    name:'工程实践', tools:['Cursor','Codex','Git','日志监控'],
+    detail:'用 Cursor 和 Codex 辅助编码、排查问题和重构，用 Git 管理版本。负责 TAI 的部署和日志监控，跟进线上故障。',
+    examples:[['tai','TAI 平台'],['yxt','易学通独立交付',1]]
+  }
+]
+function skillList(selected) {
+  return `<div class="expertise">
+    <h3>擅长 AI 工作流编排与协作画布开发</h3>
+    ${specialties.map(({name,tools,detail,examples},i) => `
+      <section class="specialty">
+        <button data-skill="${i}" aria-expanded="${i===selected}" aria-controls="skill-${i}">
+          <strong>${name}</strong><span>${tools.join(' · ')}</span>${icon('arrow','down')}
+        </button>
+        <div id="skill-${i}" class="skill-body" ${i===selected?'':'hidden'}>
+          <b>${tools.join(' · ')}</b>
+          <p>${detail}</p>
+          <div>${examples.map(([id,label,chapter])=>projectLink(id,label,chapter)).join('')}</div>
+        </div>
+      </section>`).join('')}
+  </div>`
+}
+function drawAbout({tab, flipped, skill = 0}) {
   // A saved history entry may still point to the former third tab.
   tab = Math.min(tab, 1)
   const notes = [
-    `<h3>从前端交互到服务上线</h3><dl>
-      <dt>前端与交互</dt><dd>TypeScript · React · Vue · Canvas · UniApp</dd>
-      <dt>后端与服务</dt><dd>Node.js · Express · Spring Boot · Laravel</dd>
-      <dt>电商与工具</dt><dd>Shopify · GraphQL · Git · Codex</dd></dl>
-      ${projectLink('tai','查看 TAI 协作画布')}`,
-    `<h3>AI 工作流与三维交互</h3>
-      <p>近期重点学习 AI Agent 的任务编排，同时探索 Three.js 三维交互和 Astro、Next.js 网站开发。</p>
+    skillList(skill),
+    `<h3>多模态工作流与检索增强生成</h3>
+      <p>在已有 AI Agent 编排实践的基础上，进一步探索多模态输入、提示词优化与检索增强生成（RAG）。</p>
       <p>以建筑设计为例，将手绘草图和提示词接入图像生成模型，再用生成的效果图作为参考，分别细化入口和连廊的设计。</p>
       ${projectLink('tai','查看 TAI 在赛事中的应用',2)}`
   ]
@@ -179,7 +223,7 @@ function drawAbout({tab, flipped}) {
     </button>
     <div class="portrait-note">
       <p class="eyebrow">About me</p><h2 id="panel-title">钱盈熠 <small>INFJ</small></h2>
-      <p class="job">全栈开发工程师<span>三年开发经验</span></p>
+      <p class="job">AI 全栈开发工程师<span>2023 年至今</span></p>
       ${tabs(['技术栈','最近在学'],tab)}<div class="note">${notes[tab]}</div>
     </div></div>`
 }
@@ -200,11 +244,11 @@ function drawAward() {
 function drawResume() {
   panel.innerHTML = `<div class="resume"><p class="eyebrow">Résumé</p><h2 id="panel-title">个人简历</h2>
     <div class="paper"><img src="public/images/yingyi.webp" alt="钱盈熠">
-      <div><h3>钱盈熠</h3><p>全栈开发工程师 · 三年开发经验</p></div>
-    </div><p>具备从需求分析、技术选型到开发、联调和部署上线的全流程经验，关注复杂交互的可用性与线上性能。</p>
-    ${tagLine(['React','Vue','TypeScript','Node.js','UniApp','Shopify'])}
+      <div><h3>钱盈熠</h3><p>AI 全栈开发工程师 · 三年经验</p></div>
+    </div><p>自 2023 年起从事 AI 全栈开发，擅长将图像生成模型接入业务系统，开发可视化工作流和多人协作画布。具备从技术选型、前后端开发到部署运维的独立交付能力。</p>
+    ${tagLine(['AI Agent','React','Canvas','WebSocket','Node.js','Prisma','Git','Cursor','Codex'])}
     <div class="related">${opener('experience','工作与学习')}${opener('award','荣誉与证书')}${opener('work','作品集')}</div>
-    <a class="btn primary" href="${resumePath}" target="_blank" rel="noopener" ${location.protocol === 'file:' ? '' : 'download="钱盈熠-全栈开发工程师.pdf"'}>${location.protocol === 'file:' ? '查看原版 PDF '+icon('up-right') : '下载完整简历 '+icon('download')}</a></div>`
+    <a class="btn primary" href="${resumePath}" target="_blank" rel="noopener" ${location.protocol === 'file:' ? '' : 'download="钱盈熠-AI全栈开发工程师.pdf"'}>${location.protocol === 'file:' ? '查看原版 PDF '+icon('up-right') : '下载完整简历 '+icon('download')}</a></div>`
 }
 function drawContact() {
   panel.innerHTML = `<div class="postcard">
@@ -277,6 +321,15 @@ document.addEventListener('click', event => {
   if (d.dismiss != null) return closeSurface()
   if (d.back != null) return back()
   if (d.project) return showProject(d.project, Number(d.chapter || 0))
+  if (d.skill != null) {
+    const skill = btn.getAttribute('aria-expanded') === 'true' ? -1 : Number(d.skill)
+    remember({skill})
+    $$('[data-skill]',panel).forEach((button,i) => {
+      button.setAttribute('aria-expanded',String(i === skill))
+      button.nextElementSibling.hidden = i !== skill
+    })
+    return
+  }
   if (d.tab != null) {
     remember({tab:Number(d.tab)})
     if (current().name === 'case') return setChapter()

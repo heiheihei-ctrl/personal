@@ -4,8 +4,8 @@ const projects = [
     id: "tai",
     title: "TAI · 天宫神匠",
     category: "Web 应用",
-    role: "全栈开发",
-    stack: ["React", "NestJS"],
+    role: "AI 全栈开发",
+    stack: ["React", "Canvas", "NestJS", "WebSocket", "Prisma"],
     fullTitle: "TAI 天宫·神匠 AI 创意与协同工作流平台",
     intro: "TAI 天宫·神匠是一款面向建筑设计、教育培训与创意设计场景的 AI 创意平台，以可视化节点画布连接文字提示、参考图片和 AI 生成模型，让用户在同一个工作流中组织素材、探索方案并持续细化创作成果。",
     sections: [

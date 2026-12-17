@@ -48,16 +48,31 @@ dialog .circle:hover { background:var(--chip); color:var(--accent-deep) }
 .photo span { backface-visibility:hidden; position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:6% 5% 3%; background:#fff; color:#0d3261; box-shadow:0 12px 28px #18365426,0 0 0 1px #001a3811 }
 .photo span:nth-child(2) { transform:rotateY(180deg) }
 .photo span::before { content:""; position:absolute; width:40%; height:9%; top:-4%; background:#f7d685bd; transform:rotate(-3deg) }
-.polaroid img { width:100%; height:84%; object-fit:cover; object-position:center 26% }
+.polaroid img { width:100%; height:84%; min-height:0; object-fit:cover; object-position:center 26% }
 .polaroid em { font:600 clamp(15px,1.7vw,24px)/1.8 "Segoe Print","Comic Sans MS",cursive }
 .portrait-note h2 small { display:inline-block; color:var(--accent-deep); background:var(--chip); font:650 14px/1 var(--latin); padding:6px 11px; border-radius:16px; vertical-align:middle; letter-spacing:.04em }
 .job { font-size:15px; margin-top:6px }
 .job span::before { content:' · ' }
 .note { min-height:266px }
 .note .link { margin-top:16px }
-.note dl { display:grid; margin:0; font-size:15px }
-.note dt { color:var(--ink); font-weight:600 }
-.note dd { margin:0 0 6px; font-family:var(--latin) }
+.portrait-note { min-width:0 }
+.specialty { border-bottom:1px solid var(--line) }
+.specialty:last-child { border:0 }
+.specialty:has([aria-expanded=true]) { background:var(--soft); border-color:transparent; border-radius:14px }
+.specialty>button {
+  display:grid; align-items:center; text-align:left; gap:10px; width:100%; padding:11px 14px;
+  grid-template-columns:5em minmax(0,1fr) auto; font-size:15px; line-height:1.5; border-radius:12px;
+}
+.specialty strong { font-weight:650 }
+.specialty button span { font:500 14px/1.4 var(--latin),var(--sans); color:var(--muted) }
+.specialty button:is(:hover,:focus-visible,[aria-expanded=true]) { color:var(--accent-deep); background:var(--soft) }
+.specialty button .icon { width:16px; height:16px; transition:transform .25s }
+.specialty button[aria-expanded=true] .icon { transform:rotate(-90deg) }
+.skill-body { padding:0 14px 8px; animation:reveal .22s }
+.skill-body b { display:none }
+#panel .skill-body p { font-size:14px; line-height:1.7 }
+.skill-body>div { display:flex; flex-wrap:wrap; gap:2px 20px }
+.note .skill-body .link { margin-top:4px; font-size:14px; gap:4px }
 .journal,.honors,.resume,.postcard { padding:clamp(40px,6vh,74px) clamp(36px,5vw,78px) }
 #surface[data-panel=experience] .sheet { width:min(90vw,740px) }
 .journal { background:linear-gradient(to right, var(--soft),var(--bg) 5%), var(--bg); border-left:8px solid #4987dc }
@@ -115,7 +130,7 @@ dialog .circle:hover { background:var(--chip); color:var(--accent-deep) }
   .sheet,#surface[data-panel] .sheet { width:94vw; border-radius:22px }
   .sheet>.close { right:10px; top:10px; width:36px; height:36px }
   .portrait-page { display:block; padding:36px 6% 28px; background:linear-gradient(174deg,var(--soft) 130px,transparent 131px) }
-  .polaroid { width:min(29%,17dvh); position:absolute; top:32px; left:8% }
+  .polaroid { width:min(29%,17dvh,116px); position:absolute; top:32px; left:8% }
   .polaroid em { font-size:12px; line-height:1.65 }
   .portrait-note { padding-top:8px }
   .portrait-note>:is(.eyebrow,h2,.job) { margin-left:42% }
@@ -164,10 +179,13 @@ dialog .circle:hover { background:var(--chip); color:var(--accent-deep) }
   .link { font-size:13px; padding:3px 0 }
 }
 @media (max-height:350px) and (orientation:landscape) {
-  .note h3:has(+dl) { display:none }
-  .note dd { margin-bottom:2px }
   .note .link { margin-top:2px }
   .portrait-page { padding-block:9px }
+  .resume { padding-block:8px }
+  .resume .paper { margin:4px 0 }
+  .resume .tags { margin:4px 0; gap:4px }
+  .resume .tags span { font-size:11px; padding:2px 6px }
+  .resume .related { margin-top:2px }
 }
 @media (max-height:630px) and (orientation:portrait) {
   #panel p,#panel dl { font-size:13px; line-height:1.65 }
@@ -180,4 +198,73 @@ dialog .circle:hover { background:var(--chip); color:var(--accent-deep) }
   .tabs button { padding:7px 0 }
   .paper { margin:12px 0 }
   .related { margin-top:13px }
+}
+@media (max-width:950px),(max-height:770px) {
+  .specialty>button { font-size:14px; grid-template-columns:4.3em minmax(0,1fr) auto; padding:8px 10px; gap:8px }
+  .specialty button span { font-size:13px }
+  .skill-body { padding:0 10px 7px }
+  .portrait-note .tabs { margin-bottom:12px }
+  .portrait-page { padding-block:36px 24px }
+}
+@media (max-height:700px) and (orientation:landscape) {
+  .portrait-page { padding-block:28px 18px }
+  .specialty>button { padding-block:6px }
+  #panel .skill-body p { font-size:13px }
+}
+@media (min-height:571px) and (max-height:650px) and (orientation:landscape) {
+  .portrait-page { padding-block:18px 14px }
+  .portrait-note .tabs { margin:7px 0 10px }
+  .portrait-note .tabs button { padding-block:6px }
+  #panel .portrait-note h2 { font-size:26px }
+  #panel .portrait-note .eyebrow { display:none }
+  #panel .expertise h3 { margin-bottom:4px }
+}
+@media (max-width:680px) and (orientation:portrait) {
+  .portrait-note .tabs { margin-top:clamp(22px,5dvh,54px) }
+  .specialty>button { gap:6px; padding:10px 7px; font-size:13px; grid-template-columns:4.2em minmax(0,1fr) auto }
+  .specialty button span { font-size:clamp(11px,3.12vw,13px) }
+  .specialty button .icon { width:14px }
+  .skill-body { padding:0 8px 6px }
+  #panel .skill-body p { font-size:13px; line-height:1.6 }
+  .skill-body>div { gap:2px 10px }
+  .note .skill-body .link { font-size:13px; gap:3px }
+}
+@media (max-height:710px) and (orientation:portrait) {
+  .specialty>button { padding-block:6px }
+  .portrait-page { padding-block:24px 14px }
+  .portrait-note .tabs { margin:23px 0 10px }
+}
+@media (max-height:600px) and (orientation:portrait) {
+  .specialty>button { padding:5px 4px; gap:4px }
+  .specialty button span { font-size:11px; letter-spacing:-.025em }
+  .expertise .specialty>button { grid-template-columns:4.1em minmax(0,1fr) auto }
+  .expertise .specialty .icon { width:12px }
+  .portrait-page { padding:16px 5% 10px }
+  .portrait-note .tabs { margin:20px 0 8px }
+  .polaroid { top:21px }
+  .note .skill-body .link { font-size:12px; padding:3px 0 }
+  .skill-body { padding-bottom:3px }
+  #panel .skill-body p { line-height:1.45 }
+}
+@media (max-height:570px) and (orientation:landscape) {
+  .polaroid em { font-size:clamp(10px,1.85vw,16px); line-height:1.4 }
+  .portrait-note .note { min-height:132px }
+  .expertise { display:grid; grid-template-columns:repeat(6,1fr); gap:8px 3px }
+  .expertise h3,.specialty button span,.specialty button .icon { display:none }
+  .specialty { display:contents }
+  .specialty>button { display:block; text-align:center; padding:6px 0; font-size:12px; background:var(--soft) }
+  .specialty button[aria-expanded=true] { color:var(--bg); background:var(--accent-deep) }
+  .skill-body { grid-column:1/-1; order:1; padding:0 }
+  .skill-body b { display:block; color:var(--accent-deep); font-size:12px; margin-bottom:4px }
+  #panel .skill-body p { line-height:1.5 }
+  .note .skill-body .link { font-size:12px; padding:3px 0 }
+  .skill-body>div { gap:4px 10px }
+  .portrait-page { padding-block:10px }
+}
+@media (max-height:365px) and (orientation:landscape) {
+  .portrait-note .tabs { margin:2px 0 6px }
+  .portrait-page { grid-template-columns:24% 1fr; padding-inline:16px 32px; gap:5% }
+  .skill-body b { line-height:1.3 }
+  .skill-body>div .link { margin-top:2px }
+  #panel .portrait-note .note p { line-height:1.4 }
 }
