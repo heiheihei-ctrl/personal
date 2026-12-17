@@ -5,13 +5,13 @@ const projects = [
     title: "TAI · 天宫神匠",
     category: "Web 应用",
     role: "AI 全栈开发",
-    stack: ["React", "Canvas", "NestJS", "WebSocket", "Prisma"],
+    stack: ["React", "Canvas", "Node.js", "WebSocket", "Prisma"],
     fullTitle: "TAI 天宫·神匠 AI 创意与协同工作流平台",
     intro: "TAI 天宫·神匠是一款面向建筑设计、教育培训与创意设计场景的 AI 创意平台，以可视化节点画布连接文字提示、参考图片和 AI 生成模型，让用户在同一个工作流中组织素材、探索方案并持续细化创作成果。",
     sections: [
       {
         heading: "开发周期与个人职责",
-        text: "自 2026 年 6 月起独立负责整个项目的开发与迭代，持续推进核心创作功能和企业版协同能力，至今仍在持续开发中。"
+        text: "自 2026 年 6 月起，独立负责 TAI 官网和核心画布编辑器的日常维护、功能迭代与上线部署，参与 AI Agent 工作流编排功能的设计与开发。"
       },
       {
         heading: "核心功能",
@@ -33,12 +33,12 @@ const projects = [
       }
     ],
     implementation: [
-      "使用 React 构建可视化节点画布，组织提示词、参考图与生成结果之间的连接。",
-      "使用 NestJS 构建后端服务，衔接多模型图片生成与工作流业务。",
-      "围绕建筑方案组织效果图与多视图生成，扩展企业版共同办公、成员展示和协作光标。"
+      "实现节点拖拽、连线和多选，支持通过快捷键平移与缩放画布。",
+      "参与 AI Agent 工作流编排功能的设计与开发，优化大量节点下的画布渲染，改善交互流畅度。",
+      "独立负责官网和核心画布编辑器的维护、迭代与上线部署，建立日志监控机制，排查线上问题。"
     ],
     problem: "AI 创作步骤分散，团队协作难衔接",
-    responsibility: "自 6 月起独立开发，持续迭代",
+    responsibility: "官网与画布编辑器的迭代和部署",
     outcome: "作为 2026 金砖国家职业技能大赛「好房子」数字建造设计赛项的 AI 图像生成平台，支持上百人同时在线生成图片。",
     url: "https://tgtai.com/"
   },
@@ -66,8 +66,9 @@ const projects = [
       }
     ],
     implementation: [
-      "使用 React 构建商品浏览界面，并适配移动端布局。",
-      "通过 Node.js 对接 Shopify API 与 GraphQL，衔接商品、库存和订单流程。"
+      "用 React 开发商城前端，按设计稿实现桌面端和移动端的响应式布局。",
+      "用 Node.js 和 Express 搭建中间层，对接 Shopify Admin API 和 Storefront API，实现商品与库存查询、购物车管理和订单创建。",
+      "接入 Shopify Checkout，将商城购物车与平台结账流程衔接起来。"
     ],
     problem: "跨境品牌需要完整的线上交易流程",
     responsibility: "独立站定制与前后端接口集成",
@@ -97,8 +98,9 @@ const projects = [
       }
     ],
     implementation: [
-      "使用 UniApp 与 TailwindCSS 构建跨端资料浏览及商城界面。",
-      "通过 JWT 认证及自定义注解拦截实现普通、VIP 与教师权限，衔接充值支付。"
+      "独立完成需求分析、技术选型、开发、测试与上线维护。",
+      "前端按用户身份和资料级别展示预览与下载入口，后端通过 JWT 与自定义注解校验接口权限。",
+      "支持开通 VIP 会员和单次购买资料，支付成功后更新用户权限。"
     ],
     problem: "付费资料需要区分用户角色与访问权限",
     responsibility: "知识付费与分级权限功能开发",

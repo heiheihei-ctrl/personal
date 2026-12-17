@@ -62,7 +62,7 @@ function drawCase(layer) {
   const selection = projectsIn(layer.category)
   const idx = selection.indexOf(p)
   const parent = state.layers.at(-2)
-  const backName = {work:layer.category || '全部作品',about:'关于我',experience:'成长经历',award:'荣誉证书'}
+  const backName = {work:layer.category || '全部作品',about:'关于我',experience:'成长经历',award:'荣誉证书',resume:'个人简历'}
   panel.innerHTML = `<div class="case-detail">
     <div class="case-bar">
       <button class="return" data-back>${icon('arrow','back')}${backName[parent?.name] || (state.scene==='desk' ? '工作室' : '小岛')}</button>

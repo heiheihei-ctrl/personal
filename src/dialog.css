@@ -94,6 +94,10 @@ dialog .circle:hover { background:var(--chip); color:var(--accent-deep) }
 .paper img { border-radius:50%; width:72px; height:72px; object-fit:cover; object-position:center 20% }
 .paper p { font-size:14px }
 #panel .paper h3 { margin:0; font-size:21px }
+.resume-work { display:grid; grid-template-columns:max-content 1fr; align-items:start; gap:14px 22px }
+.resume-work .link { justify-content:space-between; padding-block:2px; line-height:1.5 }
+#panel .resume-work p { font-size:15px; line-height:1.75 }
+.resume .tags span { padding:3px 8px; font-size:12px }
 .resume .primary { margin-top:24px }
 .postcard { display:grid; grid-template-columns:1fr 36%; gap:5%; align-items:center; position:relative; background:linear-gradient(135deg,var(--bg),var(--soft)) }
 .postcard::before { content:''; position:absolute; inset:0 0 auto; height:7px; background:repeating-linear-gradient(-50deg,#538ce3 0 13px, transparent 13px 23px,#ff8971 23px 36px,transparent 36px 46px) }
@@ -117,6 +121,9 @@ dialog .circle:hover { background:var(--chip); color:var(--accent-deep) }
 .lightbox { width:98%; height:100%; overflow:auto; overscroll-behavior:contain; display:flex }
 .lightbox img { flex:none; max-width:none; align-self:center; margin:auto; cursor:zoom-in }
 @media(max-width:890px),(max-height:700px) {
+  .resume-work { gap:10px 14px }
+  #panel .resume-work p { font-size:14px; line-height:1.65 }
+  .resume-work .link { font-size:14px; padding:0 }
   .sheet { font-size:15px }
   .note { min-height:240px }
   .tabs { font-size:14px; margin:14px 0 18px }
@@ -158,6 +165,9 @@ dialog .circle:hover { background:var(--chip); color:var(--accent-deep) }
   .resume .primary { margin-top:15px }
 }
 @media (max-height:570px) and (orientation:landscape) {
+  .resume-work { gap:5px 12px }
+  #panel .resume-work p,.resume-work .link { font-size:13px; line-height:1.4; padding:0 }
+  .resume .tags { display:none }
   #panel .eyebrow { display:none }
   #panel h2 { font-size:24px }
   .sheet>.close { right:9px; top:9px; width:35px; height:35px }
@@ -188,6 +198,9 @@ dialog .circle:hover { background:var(--chip); color:var(--accent-deep) }
   .resume .related { margin-top:2px }
 }
 @media (max-height:630px) and (orientation:portrait) {
+  .resume-work { gap:8px 10px }
+  #panel .resume-work p,.resume-work .link { font-size:13px; line-height:1.55 }
+  .resume .tags { display:none }
   #panel p,#panel dl { font-size:13px; line-height:1.65 }
   #panel h3 { font-size:16px; margin-bottom:6px }
   #panel h2 { font-size:22px }
@@ -267,4 +280,25 @@ dialog .circle:hover { background:var(--chip); color:var(--accent-deep) }
   .skill-body b { line-height:1.3 }
   .skill-body>div .link { margin-top:2px }
   #panel .portrait-note .note p { line-height:1.4 }
+}
+@media (min-height:571px) and (max-height:760px) and (orientation:landscape) {
+  .resume { padding:24px 42px }
+  .resume .paper { margin:12px 0 }
+  .resume .paper img { width:56px; height:56px }
+  .resume .related,.resume .primary { margin-top:12px }
+  .resume .tags { margin:12px 0 }
+}
+@media (max-height:700px) and (orientation:portrait) {
+  .resume { padding:22px 5% 18px }
+  .resume .tags { display:none }
+  .resume .related { gap:6px 12px }
+  .resume .related .link { gap:3px; font-size:13px }
+  .resume .primary { margin-top:12px }
+}
+@media (max-height:630px) and (orientation:portrait) {
+  #panel .resume .eyebrow { display:none }
+  .resume .related { margin-top:10px }
+  .resume .paper img { width:50px; height:50px }
+  .resume .primary { height:40px; margin-top:7px }
+  #panel .resume-work p { line-height:1.45 }
 }

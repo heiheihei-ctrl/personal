@@ -158,23 +158,23 @@ const projectLink = (id,label,chapter = 0) =>
 const opener = (name,label) => `<button class="link" data-open="${name}">${label} ${icon('up-right')}</button>`
 const specialties = [
   {
-    name:'AI 应用', tools:['AI Agent','多模型接入','提示词编排'],
-    detail:'将 Seedream、Nano Banana 等图像模型接入节点画布。设计师可以复用草图和提示词，生成多套方案并逐步细化。',
-    examples:[['tai','TAI 创作工作流'],['tai','赛事应用',2]]
+    name:'AI 应用', tools:['AI Agent','节点编排','无限画布'],
+    detail:'参与 TAI 工作流编排功能的设计与开发。用户可在无限画布上连接节点，复用上一步的生成结果，沿不同分支继续创作。',
+    examples:[['tai','TAI 工作流开发',1],['tai','赛事应用',2]]
   },
   {
     name:'前端交互', tools:['React','Vue 2/3','TypeScript','Canvas'],
-    detail:'用 Canvas 实现节点拖拽、连线与多选，用 WebSocket 同步协作光标。结合 GSAP 和 Lottie 实现轻量交互动效。',
+    detail:'实现节点拖拽、连线、多选与快捷键操作。针对节点密集的画布优化渲染，让平移和缩放更流畅。',
     examples:[['tai','TAI 协作画布'],['gongcha','贡茶点单动效']]
   },
   {
     name:'后端服务', tools:['Node.js','NestJS','Spring Boot','Laravel'],
-    detail:'独立完成数据库设计、接口开发与部署。用 Java 和 Vue 开发考试系统，用 PHP 和 Laravel 实现项目进度管理和收益统计。',
-    examples:[['yxt','易学通考试系统'],['project-management','项目管理系统']]
+    detail:'用 Node.js 和 Express 搭建商城中间层，处理库存查询与订单创建。通过 JWT 和自定义注解在服务端校验资料访问权限。',
+    examples:[['carve-site','Carve 商城中间层',1],['hx-deer','航小鹭权限校验',1]]
   },
   {
     name:'跨端开发', tools:['UniApp','Go','Vite','Tailwind CSS'],
-    detail:'通过 JWT 和自定义注解控制课件访问权限。用 Go 对接智能门锁，将小程序订单与仓位关联，实现滑动开仓。',
+    detail:'根据用户身份与资料级别展示预览和下载入口，支付成功后更新权限。用 Go 对接智能门锁，实现小程序滑动开仓。',
     examples:[['hx-deer','航小鹭权限管理'],['cjh','超级盒智能开仓']]
   },
   {
@@ -190,7 +190,7 @@ const specialties = [
 ]
 function skillList(selected) {
   return `<div class="expertise">
-    <h3>擅长 AI 工作流编排与协作画布开发</h3>
+    <h3>擅长复杂画布交互与全栈业务开发</h3>
     ${specialties.map(({name,tools,detail,examples},i) => `
       <section class="specialty">
         <button data-skill="${i}" aria-expanded="${i===selected}" aria-controls="skill-${i}">
@@ -211,7 +211,7 @@ function drawAbout({tab, flipped, skill = 0}) {
     skillList(skill),
     `<h3>多模态工作流与检索增强生成</h3>
       <p>在已有 AI Agent 编排实践的基础上，进一步探索多模态输入、提示词优化与检索增强生成（RAG）。</p>
-      <p>以建筑设计为例，将手绘草图和提示词接入图像生成模型，再用生成的效果图作为参考，分别细化入口和连廊的设计。</p>
+      <p>以建筑方案为例，先从手绘草图生成整体效果图，再沿不同的工作流分支细化入口与连廊，保留每一步的设计依据。</p>
       ${projectLink('tai','查看 TAI 在赛事中的应用',2)}`
   ]
   panel.innerHTML = `<div class="portrait-page">
@@ -245,8 +245,16 @@ function drawResume() {
   panel.innerHTML = `<div class="resume"><p class="eyebrow">Résumé</p><h2 id="panel-title">个人简历</h2>
     <div class="paper"><img src="public/images/yingyi.webp" alt="钱盈熠">
       <div><h3>钱盈熠</h3><p>AI 全栈开发工程师 · 三年经验</p></div>
-    </div><p>自 2023 年起从事 AI 全栈开发，擅长将图像生成模型接入业务系统，开发可视化工作流和多人协作画布。具备从技术选型、前后端开发到部署运维的独立交付能力。</p>
-    ${tagLine(['AI Agent','React','Canvas','WebSocket','Node.js','Prisma','Git','Cursor','Codex'])}
+    </div>
+    <div class="resume-work">
+      ${projectLink('tai','TAI',1)}
+      <p>独立负责核心画布编辑器的迭代与部署，参与 AI Agent 工作流设计，优化多节点场景下的渲染与交互。</p>
+      ${projectLink('hx-deer','航小鹭',1)}
+      <p>按用户身份和资料级别控制预览与下载权限，支持单次购买和会员开通，支付后自动更新授权。</p>
+      ${projectLink('carve-site','Carve',1)}
+      <p>用 React 开发商城前端，用 Node.js 搭建中间层，打通库存查询、购物车、订单创建与 Shopify 结账流程。</p>
+    </div>
+    ${tagLine(['React','Canvas','TypeScript','Node.js','WebSocket','UniApp','GraphQL'])}
     <div class="related">${opener('experience','工作与学习')}${opener('award','荣誉与证书')}${opener('work','作品集')}</div>
     <a class="btn primary" href="${resumePath}" target="_blank" rel="noopener" ${location.protocol === 'file:' ? '' : 'download="钱盈熠-AI全栈开发工程师.pdf"'}>${location.protocol === 'file:' ? '查看原版 PDF '+icon('up-right') : '下载完整简历 '+icon('download')}</a></div>`
 }
