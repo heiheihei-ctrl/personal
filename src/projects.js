@@ -34,7 +34,7 @@ const projects = [
     ],
     implementation: [
       "实现节点拖拽、连线和多选，支持通过快捷键平移与缩放画布。",
-      "参与 AI Agent 工作流编排功能的设计与开发，优化大量节点下的画布渲染，改善交互流畅度。",
+      "针对节点密集时的平移和缩放优化 Canvas 渲染。参与 Agent 编排功能开发，支持下游节点引用前序生成结果。",
       "独立负责官网和核心画布编辑器的维护、迭代与上线部署，建立日志监控机制，排查线上问题。"
     ],
     problem: "AI 创作步骤分散，团队协作难衔接",
@@ -49,20 +49,20 @@ const projects = [
     role: "独立开发",
     stack: ["React", "Node.js", "Shopify API", "GraphQL"],
     fullTitle: "\"Carve\" 跨境电商独立站",
-    intro: "基于 Shopify 深度定制的电商独立站，为跨境品牌提供专业级解决方案。",
+    intro: "独立开发 React 商城，通过 Node.js 中间层接入 Shopify 商品、库存、购物车与订单服务。",
     sections: [
       {
         heading: "技术亮点",
         points: [
-          "使用 React 构建高性能前端界面，确保流畅的用户体验",
-          "Node.js 后端完美集成 Shopify API & GraphQL",
-          "实现产品拉取、库存查询、订单创建等全流程自动化",
-          "完美适配移动端，响应式设计保证各设备体验一致"
+          "用 React 实现桌面端和移动端的商城页面",
+          "通过 Node.js 与 Express 封装 Shopify Admin 和 Storefront API，用 GraphQL 查询商品与库存",
+          "自建商城负责商品浏览与购物车，支付结账交由 Shopify Checkout",
+          "在自建商城中串联库存查询、购物车管理和订单创建"
         ]
       },
       {
         heading: "业务价值",
-        text: "为品牌商家提供从展示到交易的完整闭环，提升转化率与用户满意度。"
+        text: "商城保留自定义购物体验，并将购物车衔接至 Shopify 托管结账。"
       }
     ],
     implementation: [
@@ -94,13 +94,13 @@ const projects = [
       },
       {
         heading: "技术架构",
-        text: "前端基于 UniApp + TailwindCSS 实现跨端适配；后端采用 JWT 认证与自定义注解拦截，确保安全性。"
+        text: "UniApp 根据用户身份与资料级别展示预览和下载入口。后端通过 JWT 识别用户，并用自定义注解校验接口权限。"
       }
     ],
     implementation: [
       "独立完成需求分析、技术选型、开发、测试与上线维护。",
       "前端按用户身份和资料级别展示预览与下载入口，后端通过 JWT 与自定义注解校验接口权限。",
-      "支持开通 VIP 会员和单次购买资料，支付成功后更新用户权限。"
+      "分别支持单次购买与 VIP 开通，支付成功后更新权益，后续访问由服务端按更新后的权限校验。"
     ],
     problem: "付费资料需要区分用户角色与访问权限",
     responsibility: "知识付费与分级权限功能开发",

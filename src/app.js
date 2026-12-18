@@ -244,17 +244,17 @@ function drawAward() {
 function drawResume() {
   panel.innerHTML = `<div class="resume"><p class="eyebrow">Résumé</p><h2 id="panel-title">个人简历</h2>
     <div class="paper"><img src="public/images/yingyi.webp" alt="钱盈熠">
-      <div><h3>钱盈熠</h3><p>AI 全栈开发工程师 · 三年经验</p></div>
+      <div><h3>钱盈熠</h3><p>AI 全栈开发工程师 · 三年经验</p><p>开发节点式 AI 工作流编辑器，也独立交付过知识付费与跨境商城。</p></div>
     </div>
     <div class="resume-work">
       ${projectLink('tai','TAI',1)}
-      <p>独立负责核心画布编辑器的迭代与部署，参与 AI Agent 工作流设计，优化多节点场景下的渲染与交互。</p>
+      <p>基于 React 与 Canvas 实现节点拖拽、连线和多选，针对节点密集场景优化平移和缩放时的渲染。参与 Agent 工作流编排开发，支持下游节点复用前序生成结果。</p>
       ${projectLink('hx-deer','航小鹭',1)}
-      <p>按用户身份和资料级别控制预览与下载权限，支持单次购买和会员开通，支付后自动更新授权。</p>
+      <p>用 JWT 认证和自定义注解在服务端校验预览、下载权限。单次购买或开通 VIP 后更新权益，由同一套接口权限校验控制资料访问。</p>
       ${projectLink('carve-site','Carve',1)}
-      <p>用 React 开发商城前端，用 Node.js 搭建中间层，打通库存查询、购物车、订单创建与 Shopify 结账流程。</p>
+      <p>用 Node.js 与 Express 封装 Shopify Admin 和 Storefront API，通过 GraphQL 查询商品与库存。React 前端通过中间层管理购物车和创建订单，结账交由 Shopify Checkout。</p>
     </div>
-    ${tagLine(['React','Canvas','TypeScript','Node.js','WebSocket','UniApp','GraphQL'])}
+    <div class="resume-skills"><div>前端 ${tagLine(['React','Canvas','TypeScript','UniApp'])}</div><div>服务端与接口 ${tagLine(['Node.js','Express','GraphQL','JWT','WebSocket'])}</div></div>
     <div class="related">${opener('experience','工作与学习')}${opener('award','荣誉与证书')}${opener('work','作品集')}</div>
     <a class="btn primary" href="${resumePath}" target="_blank" rel="noopener" ${location.protocol === 'file:' ? '' : 'download="钱盈熠-AI全栈开发工程师.pdf"'}>${location.protocol === 'file:' ? '查看原版 PDF '+icon('up-right') : '下载完整简历 '+icon('download')}</a></div>`
 }
