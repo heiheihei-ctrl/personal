@@ -1,33 +1,48 @@
 'use strict'
 
-// Reuse the original site's public counter. Only a hosted page load records a visit.
 async function showVisits() {
   const badge = document.querySelector('.visits')
+  const number = badge.querySelector('b')
+  const label = badge.querySelector('span')
+  const unit = badge.lastElementChild
+  const key = 'yingyi-site-pv'
+  const valid = n => Number.isSafeInteger(n) && n > 0
+  function display(count, cached) {
+    label.textContent = cached ? '上次统计' : '累计访问'
+    number.textContent = count.toLocaleString('zh-CN')
+    badge.title = cached ? '上次成功读取的全站访问次数' : '全站访问次数，刷新也计入'
+  }
+  let previous
+  try { previous = Number(localStorage.getItem(key)) } catch {}
+  if (valid(previous)) display(previous, true)
   const local = !/^https?:$/.test(location.protocol) ||
     /^(localhost|127\.\d+\.\d+\.\d+|0\.0\.0\.0|\[::1\])$/.test(location.hostname)
-  const read = async action => {
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 5500)
-    try {
-      const response = await fetch(`https://abacus.jasoncameron.dev/${action}/yy-studio/site-visits`, {
-        signal: controller.signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer'
-      })
-      if (!response.ok) return null
-      const {value} = await response.json()
-      return Number.isSafeInteger(value) && value >= 0 ? value : null
-    } catch {
-      return null
-    } finally {
-      clearTimeout(timer)
-    }
+  if (local) {
+    number.textContent = '本地预览'
+    unit.hidden = true
+    return
   }
-
-  // A failed hit may already have been counted. Only retry with a read.
-  const count = (local ? null : await read('hit')) ?? await read('get')
-  if (count === null) return
-  const formatted = count.toLocaleString('zh-CN')
-  badge.querySelector('b').textContent = formatted
-  badge.title = `本站累计访问 ${formatted} 次`
-  badge.hidden = false
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 10000)
+  try {
+    const response = await fetch('https://events.vercount.one/api/v2/log', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({url: location.origin + '/', isNewUv: false}),
+      signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer'
+    })
+    if (!response.ok) throw new Error('Counter unavailable')
+    const result = await response.json()
+    const count = result.data?.site_pv
+    if (result.status !== 'success' || !valid(count)) throw new Error('Invalid count')
+    display(count, false)
+    try { localStorage.setItem(key, String(count)) } catch {}
+  } catch {
+    if (!valid(previous)) {
+      number.textContent = '暂不可用'
+      unit.hidden = true
+    }
+  } finally {
+    clearTimeout(timer)
+  }
 }
 showVisits()

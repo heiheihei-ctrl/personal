@@ -260,7 +260,7 @@ h1 span { display:inline-block; position:relative; color:var(--accent); margin-l
 .guide .icon { width:20px; height:20px; animation:tap 2s ease infinite }
 .guide:hover { color:var(--accent-deep) }
 .visits {
-  position:absolute; right:6%; bottom:calc(4.5% + 3px);
+  position:absolute; z-index:3; right:3%; bottom:max(3%,env(safe-area-inset-bottom));
   display:flex; align-items:center; gap:6px; padding:7px 12px;
   color:var(--muted); background:var(--glass); border:1px solid var(--rim);
   border-radius:24px; font-size:12px; line-height:1.6; white-space:nowrap;
@@ -272,9 +272,9 @@ h1 span { display:inline-block; position:relative; color:var(--accent); margin-l
 }
 @media (max-width:680px), (max-height:590px) and (orientation:landscape) {
   .visits { right:4%; padding:5px 9px; gap:5px }
-  .visits span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .visits { font-size:11px; gap:3px }
 }
-@media (max-width:480px) {
+@media (max-width:680px) {
   .hero .guide { left:4%; transform:none; padding-inline:0 }
 }
 @media (max-height:610px) and (orientation:portrait), (max-height:590px) and (orientation:landscape) {
@@ -361,4 +361,11 @@ h1 span { display:inline-block; position:relative; color:var(--accent); margin-l
   .inside .brand { font-size:17px }
   .inside .brand img { width:22px }
   .inside .utility .circle { width:31px }
+}
+@media (max-width: 420px) {
+  .guide-more { display:none }
+  .visits .icon { display:none }
+}
+@media (max-width: 360px) {
+  .hero .intro { font-size:13px; letter-spacing:0 }
 }

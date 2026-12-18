@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#e1f2ff">
-  <meta name="description" content="钱盈熠的个人作品集。自 2023 年起从事 AI 全栈开发，擅长 AI 工作流编排、实时协作画布与跨端应用开发。代表作品包括 TAI、Carve 和航小鹭。">
+  <meta name="description" content="钱盈熠的个人作品集。自 2023 年起从事 AI 全栈开发，参与 AI 工作流编排开发，优化多节点画布渲染，独立开发跨境商城。代表作品包括 TAI、Carve 和航小鹭。">
   <title>钱盈熠 · Yingyi Qian — AI 全栈开发工程师</title>
   <link rel="icon" href="public/plane.svg" type="image/svg+xml">
   <script>
@@ -12,7 +12,7 @@
       if (localStorage.getItem('yingyi-theme') === 'night') document.documentElement.dataset.theme = 'night'
     } catch {}
   </script>
-  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/style.css?v=2">
   <script defer src="src/projects.js"></script>
   <script defer src="src/fold.js"></script>
   <script defer src="src/media.js"></script>
@@ -20,7 +20,7 @@
   <script defer src="src/app.js"></script>
   <script defer src="src/gallery.js"></script>
   <script defer src="src/ambience.js"></script>
-  <script defer src="src/visits.js"></script>
+  <script defer src="src/visits.js?v=2"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -117,7 +117,7 @@
           </div>
           <h1 id="hello">我是<span>钱盈熠<svg class="rays" viewBox="0 0 50 46" fill="none" aria-hidden="true"><path d="M7 20 13 4M20 27 38 13M26 40 45 39" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></span></h1>
           <p class="role">AI 全栈开发工程师 <i></i> <span lang="en">INFJ</span></p>
-          <p class="intro">擅长搭建 AI 工作流与实时协作画布，<br>让复杂的创作过程更直观、更易用。</p>
+          <p class="intro">优化 AI 工作流画布的多节点渲染，<br>用 Node.js 处理库存查询与订单创建。</p>
 
           <div class="hero-actions">
             <button class="btn primary" data-scene="desk">进入小屋 <svg class="icon"><use href="#arrow"/></svg></button>
@@ -125,10 +125,10 @@
           </div>
         </div>
       </div>
-      <button class="guide" data-scene="desk"><svg class="icon"><use href="#pointer"/></svg>点击小岛上的光点，开始探索</button>
-      <div class="visits" hidden>
+      <button class="guide" data-scene="desk"><svg class="icon"><use href="#pointer"/></svg><span>点击小岛光点<span class="guide-more">，开始探索</span></span></button>
+      <div class="visits" role="status">
         <svg class="icon" aria-hidden="true"><use href="#eye"/></svg>
-        <span>累计访问</span><b></b><span>次</span>
+        <span>累计访问</span><b>…</b><span>次</span>
       </div>
     </section>
 
