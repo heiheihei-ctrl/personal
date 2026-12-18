@@ -256,7 +256,7 @@ function drawResume() {
     </div>
     <div class="resume-skills"><div>前端 ${tagLine(['React','Canvas','TypeScript','UniApp'])}</div><div>服务端与接口 ${tagLine(['Node.js','Express','GraphQL','JWT','WebSocket'])}</div></div>
     <div class="related">${opener('experience','工作与学习')}${opener('award','荣誉与证书')}${opener('work','作品集')}</div>
-    <a class="btn primary" href="${resumePath}" target="_blank" rel="noopener" ${location.protocol === 'file:' ? '' : 'download="钱盈熠-AI全栈开发工程师.pdf"'}>${location.protocol === 'file:' ? '查看原版 PDF '+icon('up-right') : '下载完整简历 '+icon('download')}</a></div>`
+    <a class="btn primary" href="${resumePath}" target="_blank" rel="noopener">在线查看简历 ${icon('up-right')}</a></div>`
 }
 function drawContact() {
   panel.innerHTML = `<div class="postcard">
