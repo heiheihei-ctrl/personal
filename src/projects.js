@@ -820,7 +820,7 @@ const projects = [
   {
     id: "gamefi-pro",
     title: "GameFi Pro 区块链交易所",
-    category: "移动端 App",
+    category: "APP",
     role: "区块链数字资产交易所 App 开发",
     stack: ["UniApp", "Vue", "Swiper", "移动端适配", "本地 Mock 数据"],
     fullTitle: "“GameFi Pro” 区块链数字资产交易所 App",

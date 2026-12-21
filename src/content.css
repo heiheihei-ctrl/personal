@@ -14,6 +14,8 @@
 .switch button { display:flex; align-items:center; justify-content:center; gap:6px; color:var(--muted); font-size:14px; padding:7px 14px; border-radius:99px; line-height:1.55 }
 .switch button[aria-pressed=true] { color:var(--accent-deep); background:var(--bg); font-weight:650; box-shadow:0 3px 11px var(--shadow) }
 .shelf-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); gap:clamp(16px,3vh,36px) 3%; padding-top:8px; animation:reveal .3s both }
+.shelf-grid.folders { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.group-6 { --color:#168fae; --tint:#cef1f7 }
 .group-0 { --color:#3389ed; --tint:#ddedff }
 .group-1 { --color:#13ae8d; --tint:#d1f5e5 }
 .group-2 { --color:#ff9666; --tint:#ffdfc4 }
@@ -129,11 +131,12 @@
   .switch button { font-size:12px; padding:5px 9px }
   .switch .icon { display:none }
   .shelf-grid { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); gap:6% 4%; padding:4% 0 }
+  .shelf-grid.folders { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(0,1fr)); row-gap:3% }
   .directory>span:last-child { font-size:15px; gap:6px }
   .project-name { font-size:14px; grid-column:1/-1; text-align:center }
   .medium { display:none }
   .shelf-grid:not(.all,.folders) .project:only-child { height:60%; width:97% }
-  .shelf-grid.all { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(11,minmax(0,1fr)); gap:1% 3%; padding:1% 0 }
+  .shelf-grid.all { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(12,minmax(0,1fr)); gap:1% 3%; padding:1% 0 }
   .all .project-name { font-size:clamp(12px,3.2vw,15px); text-align:left }
   .all .project { flex-direction:row; border-radius:10px; padding:3% 5% }
   .all .thumb { width:23%; border-radius:6px }
