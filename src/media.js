@@ -122,9 +122,9 @@ const workMedia = {
     { file: 'work/lxxd/8.webp', alt: '好友邀请统计与记录' },
   ],
   'gamefi-pro': [
-    { file: 'work/gamefi-pro/market.webp', alt: 'GFC/USDT 区块链数字资产交易行情与价格走势' },
-    { file: 'work/gamefi-pro/c2c.webp', alt: 'GFC 代币 C2C 商城买卖订单与筛选' },
-    { file: 'work/gamefi-pro/swap.webp', alt: 'GFC 代币与 GFC 钻石的移动端闪兑' },
-    { file: 'work/gamefi-pro/account.webp', alt: 'USDT 与 GFC 数字资产钱包及账户总览' },
+    { file: 'work/gamefi-pro/home.png', alt: '交易所首页：GFC/USDT 行情与钱包、购买和充值入口' },
+    { file: 'work/gamefi-pro/game.png', alt: '游戏中心：GFC 钻石、碎钻余额与闪兑入口' },
+    { file: 'work/gamefi-pro/nft-market.png', alt: 'C2C NFT 市场：买卖、订单发布与系列筛选' },
+    { file: 'work/gamefi-pro/wallet.png', alt: '我的账户：USDT、GFC 余额与质押收益概览' },
   ],
 }
