@@ -121,4 +121,10 @@ const workMedia = {
     { file: 'work/lxxd/7.webp', alt: '自助服务选项与支付' },
     { file: 'work/lxxd/8.webp', alt: '好友邀请统计与记录' },
   ],
+  'gamefi-pro': [
+    { file: 'work/gamefi-pro/1.webp', alt: 'GameFi Pro 首页矿产系列 NFT 轮播与快捷面板' },
+    { file: 'work/gamefi-pro/2.webp', alt: 'GFC 模拟行情轮播与首页入口' },
+    { file: 'work/gamefi-pro/3.webp', alt: '邀请好友轮播、官方预约与社区公告' },
+    { file: 'work/gamefi-pro/4.webp', alt: '矿产系列黑银琥珀收藏卡原创视觉' },
+  ],
 }
