@@ -747,7 +747,9 @@ const projects = [
     ],
     problem: "日常饮食选择与收支记录缺少便捷工具",
     responsibility: "生活助手与趣味交互功能开发",
-    outcome: "集成随机选餐、记账与热量记录"
+    outcome: "集成随机选餐、记账与热量记录",
+    url: "https://www.bilibili.com/video/BV1SK411B7vk/",
+    urlLabel: "观看演示视频"
   },
   {
     id: "xypt",
@@ -782,7 +784,9 @@ const projects = [
     ],
     problem: "校园跑腿服务需要清晰的下单与接单体验",
     responsibility: "校园服务界面与流程设计",
-    outcome: "形成发布、接单、跟踪与评价流程"
+    outcome: "形成发布、接单、跟踪与评价流程",
+    url: "https://www.bilibili.com/video/BV1364y1p7dA/",
+    urlLabel: "观看演示视频"
   },
   {
     id: "lxxd",

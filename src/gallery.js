@@ -74,7 +74,7 @@ function drawCase(layer) {
         <div class="case-category">${p.category} <span>·</span> ${p.role}</div>
         <h2 id="panel-title">${p.title}</h2>
         ${tagLine(p.stack)}
-        ${p.url ? `<a class="demo-link" href="${p.url}" target="_blank" rel="noopener noreferrer" aria-label="${p.title} 在线演示（新窗口打开）">在线演示 ${icon('up-right')}</a>` : ''}
+        ${p.url ? `<a class="demo-link" href="${p.url}" target="_blank" rel="noopener noreferrer" aria-label="${p.title} ${p.urlLabel || '在线演示'}（新窗口打开）">${p.urlLabel || '在线演示'} ${icon('up-right')}</a>` : ''}
         ${tabs(['作品介绍','开发细节','项目成果'],layer.tab)}
         <div class="chapter" aria-live="polite"></div>
       </div>
@@ -94,7 +94,7 @@ function setChapter() {
       <dt>项目需求</dt><dd>${item.problem}</dd>
       <dt>负责内容</dt><dd>${item.responsibility}</dd>
       <dt>项目成果</dt><dd>${item.outcome}</dd></dl>
-      ${item.url ? `<a class="link" href="${item.url}" target="_blank" rel="noopener noreferrer">访问项目 ${icon('up-right')}</a>` : ''}`
+      ${item.url ? `<a class="link" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.urlLabel || '访问项目'} ${icon('up-right')}</a>` : ''}`
   ][tab]
 }
 function openBrief() {
