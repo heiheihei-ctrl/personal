@@ -79,8 +79,11 @@ dialog .circle:hover { background:var(--chip); color:var(--accent-deep) }
 .journal .tabs { justify-content:space-between; gap:0; margin-top:25px; font:650 18px var(--latin),var(--sans) }
 .journal .tabs button { min-width:16%; border-bottom-width:3px }
 .entry { min-height:260px }
-.entry h3 { margin:8px 0 4px }
+.entry h3 { margin:7px 0 4px }
 #panel .entry .period { font:600 16px var(--latin),var(--sans); color:var(--accent-deep) }
+.entry .company-lineage { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin-top:7px; color:var(--muted); font-size:13px; line-height:1.5 }
+.entry .company-parent { font-weight:550 }
+.entry .company-relation { padding:2px 9px; border-radius:999px; background:var(--chip); color:var(--accent-deep); font-size:12px; font-weight:650; line-height:1.5; letter-spacing:.02em }
 .entry strong { font-size:15px; font-weight:550 }
 .entry strong+p { margin-top:14px }
 .related { display:flex; align-items:center; flex-wrap:wrap; gap:8px 26px; margin-top:26px }
