@@ -88,6 +88,15 @@
 .case-info { align-self:center }
 .case-category { color:var(--accent-deep); font-size:14px; font-weight:600; margin-bottom:10px }
 .case-category span { padding-inline:5px }
+.demo-link {
+  display:inline-flex; align-items:center; gap:7px; margin-bottom:2px; padding:7px 13px;
+  border-radius:999px; color:var(--bg); background:var(--accent-deep);
+  box-shadow:0 6px 16px #0756d42e; font:650 13px/1.3 var(--sans);
+  transition:transform .2s,background .2s,box-shadow .2s;
+}
+.demo-link:hover { color:var(--bg); background:var(--accent); box-shadow:0 8px 20px #0756d43d; transform:translateY(-1px) }
+.demo-link:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+.demo-link .icon { width:15px; height:15px; stroke-width:2.2 }
 .case-info .tabs { gap:8% }
 .chapter { min-height:clamp(183px,24vh,239px) }
 .implementation,.results { margin:0; color:var(--muted); font-size:15px; line-height:1.75 }
@@ -119,6 +128,7 @@
   .case-info .tabs { font-size:14px; margin:8px 0 14px }
   .case-info .tags { margin:9px 0 0 }
   .case-info .tags span { font-size:12px; padding:2px 6px }
+  .demo-link { padding:6px 11px; font-size:12px }
   #panel .chapter p,.implementation,.results { font-size:14px; line-height:1.65 }
   .chapter { min-height:198px }
   .media-controls { gap:6px; font-size:13px }
@@ -165,6 +175,7 @@
   .case-info .tabs { margin:4px 0 9px }
   .case-info .tags { margin-top:5px }
   .case-info .tags span { padding:1px 4px; font-size:11px }
+  .demo-link { padding:5px 10px; font-size:11px }
   .showcase { gap:7px; padding-top:6px }
 }
 @media(max-width:370px) and (orientation:portrait) {
@@ -206,6 +217,7 @@
   .case-info .tags { margin-block:5px }
   .case-info .tabs { margin:4px 0 7px; font-size:13px }
   .case-info .tabs button { padding:4px 0 }
+  .demo-link { margin-bottom:0; padding:4px 9px; font-size:11px }
   .case-category { font-size:12px; margin:0 0 3px }
   #panel .case-info h2 { font-size:21px }
   #panel .chapter p,.implementation,.results { font-size:13px; line-height:1.45 }

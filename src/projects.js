@@ -72,7 +72,8 @@ const projects = [
     ],
     problem: "跨境品牌需要完整的线上交易流程",
     responsibility: "独立站定制与前后端接口集成",
-    outcome: "串联商品展示、库存查询与订单创建"
+    outcome: "串联商品展示、库存查询与订单创建",
+    url: "http://47.254.67.102:9090/"
   },
   {
     id: "hx-deer",
@@ -138,7 +139,8 @@ const projects = [
     ],
     problem: "平面包装图难以直观呈现成盒效果",
     responsibility: "Vibe Coding 包装预览工具创作",
-    outcome: "在线调整尺寸、替换贴图并预览盒型"
+    outcome: "在线调整尺寸、替换贴图并预览盒型",
+    url: "https://packaging-10mogskr01ms.maozi.io/"
   },
   {
     id: "cjh",
@@ -222,7 +224,8 @@ const projects = [
     ],
     problem: "运动品牌需要整合多品类展示与选购",
     responsibility: "品牌页面、分类与商品详情定制",
-    outcome: "串联品牌展示、装备分类与商品选购"
+    outcome: "串联品牌展示、装备分类与商品选购",
+    url: "https://formadesports.com/"
   },
   {
     id: "posefootwear-site",
@@ -261,7 +264,8 @@ const projects = [
     ],
     problem: "鞋履品牌需要面向全球展示与销售",
     responsibility: "品牌页面与购物流程定制",
-    outcome: "完成品牌、产品与活动内容的统一展示"
+    outcome: "完成品牌、产品与活动内容的统一展示",
+    url: "https://www.feelpose.com/zh"
   },
   {
     id: "bluebox-jp-site",
@@ -301,7 +305,8 @@ const projects = [
     ],
     problem: "睡眠品牌需要日本市场专属独立站",
     responsibility: "Shopify 主题与品牌页面定制",
-    outcome: "交付适配日本市场的品牌电商门户"
+    outcome: "交付适配日本市场的品牌电商门户",
+    url: "https://blueboxsleep.jp/"
   },
   {
     id: "ziraspark-csfq",
@@ -340,7 +345,8 @@ const projects = [
     ],
     problem: "发饰品牌需要还原 Figma 电商设计",
     responsibility: "主题开发、设计还原与交互实现",
-    outcome: "完成首页、商品及服务页面定制"
+    outcome: "完成首页、商品及服务页面定制",
+    url: "https://www.ziraspark.com/"
   },
   {
     id: "armor-lite",
@@ -381,7 +387,8 @@ const projects = [
     ],
     problem: "技术型防护产品需要讲清卖点并保持下单简单",
     responsibility: "店铺搭建、商品模板与分类筛选",
-    outcome: "完成英文站点的产品教育、筛选与结账流程"
+    outcome: "完成英文站点的产品教育、筛选与结账流程",
+    url: "https://armorlite.co/"
   },
   {
     id: "erp-system",

@@ -44,7 +44,7 @@
 | `public/yingyi-qian-resume.pdf` | 原始简历副本 |
 | `docs/` | 页面预览 |
 
-在 `src/projects.js` 中为项目设置 `url` 可在「项目成果」旁增加外链。当前保留 TAI 入口，浏览作品内容无需访问外站。添加项目时请同时更新 `src/media.js` 的同名条目，并确认小屏下的作品格数和排版。
+在 `src/projects.js` 中为项目设置 `url` 会在作品详情头部显示「在线演示」入口，并继续保留在「项目成果」中。已为 Formade、刀版工坊、Carve、POSE footwear、蓝盒子日本站、ZiraSpark、ArmorLite 与 TAI 恢复历史演示地址；部分旧站可能因项目方下线、密码保护或域名调整暂时无法访问。添加项目时请同时更新 `src/media.js` 的同名条目，并确认小屏下的作品格数和排版。
 
 ## 静态部署
 
