@@ -15,13 +15,13 @@
 .switch button[aria-pressed=true] { color:var(--accent-deep); background:var(--bg); font-weight:650; box-shadow:0 3px 11px var(--shadow) }
 .shelf-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); gap:clamp(16px,3vh,36px) 3%; padding-top:8px; animation:reveal .3s both }
 .shelf-grid.folders { grid-template-columns:repeat(4,minmax(0,1fr)) }
-.group-6 { --color:#168fae; --tint:#cef1f7 }
 .group-0 { --color:#3389ed; --tint:#ddedff }
-.group-1 { --color:#13ae8d; --tint:#d1f5e5 }
-.group-2 { --color:#ff9666; --tint:#ffdfc4 }
-.group-3 { --color:#8b70f9; --tint:#e4e1ff }
-.group-4 { --color:#f1608b; --tint:#ffe2e8 }
-.group-5 { --color:#e5a826; --tint:#ffecbd }
+.group-1 { --color:#168fae; --tint:#cef1f7 }
+.group-2 { --color:#13ae8d; --tint:#d1f5e5 }
+.group-3 { --color:#ff9666; --tint:#ffdfc4 }
+.group-4 { --color:#8b70f9; --tint:#e4e1ff }
+.group-5 { --color:#f1608b; --tint:#ffe2e8 }
+.group-6 { --color:#e5a826; --tint:#ffecbd }
 .directory {
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8%; padding-top:8%;
   container-type:size; isolation:isolate; border-radius:22px;
@@ -54,8 +54,8 @@
 .project { display:grid; min-height:0; text-align:left; grid-template-columns:1fr auto; gap:9px; grid-template-rows:minmax(0,1fr) auto; align-items:center; border-radius:16px; position:relative; transition:transform .25s }
 .project .thumb { display:block; grid-column:1/-1; height:100%; width:100%; position:relative; overflow:hidden; border-radius:15px; background:linear-gradient(145deg,color-mix(in srgb,var(--tint) 52%,white),var(--tint)); container-type:size }
 .thumb img { width:84%; position:absolute; left:8%; top:10%; box-shadow:0 8px 18px #1f32542e; border-radius:8px; transition:transform .3s }
-:is(.group-1,.group-3) .thumb img { width:min(58%, 91cqh); left:50%; translate:-50% 0; rotate:-5deg; border:3px solid white; border-radius:14px }
-.group-5 .thumb img,.project:only-child .thumb img { height:82%; object-fit:contain; box-shadow:none; top:9% }
+:is(.group-1,.group-2,.group-4) .thumb img { width:min(58%, 91cqh); left:50%; translate:-50% 0; rotate:-5deg; border:3px solid white; border-radius:14px }
+.group-6 .thumb img,.project:only-child .thumb img { height:82%; object-fit:contain; box-shadow:none; top:9% }
 .project-name { font-weight:600; font-size:clamp(15px,1.27vw,20px); line-height:1.45; text-wrap:balance }
 .medium { font:500 13px/1.5 var(--latin),var(--sans); color:var(--muted) }
 .project:is(:hover,:focus-visible) { transform:translateY(-3px); color:var(--accent-deep) }

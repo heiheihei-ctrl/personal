@@ -1,6 +1,6 @@
 'use strict'
 
-const categories = ['Web 应用', '小程序', '电商独立站', '互动 H5', 'UI 设计', '创意实验', 'APP']
+const categories = ['Web 应用', 'APP', '小程序', '电商独立站', '互动 H5', 'UI 设计', '创意实验']
 const projectsIn = category => projects.filter(p => !category || p.category === category)
 const viewed = new Set()
 const demos = {

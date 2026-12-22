@@ -127,4 +127,11 @@ const workMedia = {
     { file: 'work/gamefi-pro/nft-market.png', alt: 'C2C NFT 市场：买卖、订单发布与系列筛选' },
     { file: 'work/gamefi-pro/wallet.png', alt: '我的账户：USDT、GFC 余额与质押收益概览' },
   ],
+  'goc-exchange': [
+    { file: 'work/goc-exchange/asset-overview.png', alt: '资产总览：USDT/GOC 总资产、收益趋势与币种行情' },
+    { file: 'work/goc-exchange/investment.png', alt: '质押投资：GOC 账户余额、投资计划与收益结算' },
+    { file: 'work/goc-exchange/personal-center.png', alt: '个人中心：链上钱包地址、总资产与账户管理入口' },
+    { file: 'work/goc-exchange/deposit-networks.png', alt: '充值页面：切换 Ethereum、TRON 与 BSC 网络并扫码充值' },
+    { file: 'work/goc-exchange/security-onboarding.png', alt: '安全引导：账户安全与信息加密提示' },
+  ],
 }
