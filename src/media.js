@@ -57,10 +57,11 @@ const workMedia = {
     { file: 'work/septic-tank-monitoring/1.webp', alt: '化粪池监测地图、设备状态与传感器图表' },
   ],
   'cjh': [
-    { file: 'work/cjh/1.webp', alt: '超级盒以行李摆放示意对比不同仓型' },
-    { file: 'work/cjh/2.webp', alt: '仓位规格、租期与启用日期选择' },
-    { file: 'work/cjh/3.webp', alt: '门店步行路线与到店视频指引' },
-    { file: 'work/cjh/4.webp', alt: '个人中心与服务入口' },
+    { file: 'work/cjh/1.webp', alt: '超级盒首页的仓型推荐、区域筛选与门店列表' },
+    { file: 'work/cjh/2.webp', alt: '福田上沙店门店详情、到店路线与仓位价格' },
+    { file: 'work/cjh/3.webp', alt: 'A41 微型仓实拍、尺寸规格、租期与启用日期选择' },
+    { file: 'work/cjh/4.webp', alt: '超级盒 AI 店长的选仓和找门店服务入口' },
+    { file: 'work/cjh/5.webp', alt: '新客优惠券、会员权益与个人中心服务入口' },
   ],
   'hx-deer': [
     { file: 'work/hx-deer/1.webp', alt: '航小鹭教学资料首页（开发版）' },
