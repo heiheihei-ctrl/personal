@@ -1,5 +1,13 @@
 // 本地作品素材。每个项目首图用于预览，顺序与详情浏览一致。
 const workMedia = {
+  'homfix': [
+    { file: 'work/homfix/1.png', alt: 'HomFix 手机验证码登录界面' },
+    { file: 'work/homfix/2.png', alt: '首页：热门服务、进行中订单与新用户优惠' },
+    { file: 'work/homfix/3.png', alt: '服务分类：家电维修、水电管道与清洗服务' },
+    { file: 'work/homfix/4.png', alt: '服务详情：维修介绍、参考价格与预约入口' },
+    { file: 'work/homfix/5.png', alt: '订单详情：技师分配与维修进度' },
+    { file: 'work/homfix/6.png', alt: '个人中心：维修订单、地址与优惠券' },
+  ],
   'formade-sports': [
     { file: 'work/formade-sports/1.webp', alt: 'Formade 篮球专题首页' },
     { file: 'work/formade-sports/2.webp', alt: '按训练用途与尺码浏览篮球系列' },
